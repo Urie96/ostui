@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -12,6 +12,7 @@ import (
 	"ser1.net/ostui/subsonic"
 )
 
+// BrowserPage is the artist/album browser
 type BrowserPage struct {
 	Root               *tview.Flex
 	AddToPlaylistModal tview.Primitive
@@ -28,11 +29,11 @@ type BrowserPage struct {
 	artistObjectList []subsonic.Artist
 
 	// external refs
-	ui     *Ui
+	ui     *UI
 	logger logger.LoggerInterface
 }
 
-func (ui *Ui) createBrowserPage(artists []subsonic.Artist) *BrowserPage {
+func (ui *UI) createBrowserPage(artists []subsonic.Artist) *BrowserPage {
 	browserPage := BrowserPage{
 		ui:     ui,
 		logger: ui.logger,
@@ -77,7 +78,7 @@ func (ui *Ui) createBrowserPage(artists []subsonic.Artist) *BrowserPage {
 			}
 			browserPage.artistList.SetCurrentItem(idxs[0])
 		}).
-		SetDoneFunc(func(key tcell.Key) {
+		SetDoneFunc(func(_ tcell.Key) {
 			ui.app.SetFocus(browserPage.artistList)
 		})
 
@@ -250,10 +251,12 @@ func (b *BrowserPage) showSearchField(visible bool) {
 	}
 }
 
+// IsSearchFocused returns true if the focused widget is the search field
 func (b *BrowserPage) IsSearchFocused(focused tview.Primitive) bool {
 	return focused == b.searchField
 }
 
+// UpdateStars updates the stars
 func (b *BrowserPage) UpdateStars() {
 	// reload album/song list if one is open
 	if b.currentArtist.Id != "" {
@@ -325,11 +328,12 @@ func (b *BrowserPage) handleArtistSelected(idx int, artist subsonic.Artist) {
 
 	b.logger.Printf("debug handleArtistSelected: adding %d albums to album list", len(artist.Albums))
 	for _, album := range artist.Albums {
-		title := entityListTextFormat(album.Id, album.Name, true, b.ui.starIdList)
+		title := entityListTextFormat(album.Id, album.Name, true, b.ui.starIDList)
 		b.entityList.AddItem(title, "", 0, func() { b.handleAlbumSelected(album.Id) })
 	}
 }
 
+// VARIOUS_ARTISTS sometimes Go linting rules are just bone-headedly stupid
 const VARIOUS_ARTISTS = "Various Artists"
 
 // hasArtist tests whether artist is the artist, or is in either
@@ -403,7 +407,7 @@ func (b *BrowserPage) handleAlbumSelected(id string) {
 	for _, song := range album.Songs {
 		// Only show songs that belong to the artist being viewed, in the case of collection albums
 		if hasArtist(song, b.currentArtist) {
-			title := entityListTextFormat(song.Id, song.Title, false, b.ui.starIdList)
+			title := entityListTextFormat(song.Id, song.Title, false, b.ui.starIDList)
 			b.entityList.AddItem(title, "", 0, b.ui.makeSongHandler(song))
 		}
 	}
@@ -441,21 +445,21 @@ func (b *BrowserPage) handleToggleEntityStar() {
 	}
 
 	// If the song is already in the star list, remove it
-	_, remove := b.ui.starIdList[idToStar]
+	_, remove := b.ui.starIDList[idToStar]
 
-	if _, err := b.ui.connection.ToggleStar(idToStar, b.ui.starIdList); err != nil {
+	if _, err := b.ui.connection.ToggleStar(idToStar, b.ui.starIDList); err != nil {
 		b.logger.PrintError("ToggleStar", err)
 		return
 	}
 
 	if remove {
-		delete(b.ui.starIdList, idToStar)
+		delete(b.ui.starIDList, idToStar)
 	} else {
-		b.ui.starIdList[idToStar] = struct{}{}
+		b.ui.starIDList[idToStar] = struct{}{}
 	}
 
 	// update entity list entry
-	text := entityListTextFormat(idToStar, title, isAlbum, b.ui.starIdList)
+	text := entityListTextFormat(idToStar, title, isAlbum, b.ui.starIDList)
 	b.entityList.SetItemText(originalIndex, text, "")
 
 	b.ui.queuePage.UpdateQueue()

@@ -12,7 +12,7 @@ import (
 	"ser1.net/ostui/subsonic"
 )
 
-func (ui *Ui) handlePageInput(event *tcell.EventKey) *tcell.EventKey {
+func (ui *UI) handlePageInput(event *tcell.EventKey) *tcell.EventKey {
 	// we don't want any of these firing if we're trying to add a new playlist
 	focused := ui.app.GetFocus()
 	if ui.playlistPage.IsNewPlaylistInputFocused(focused) || ui.browserPage.IsSearchFocused(focused) || focused == ui.searchPage.searchField || ui.selectPlaylistWidget.visible {
@@ -114,10 +114,10 @@ func (ui *Ui) handlePageInput(event *tcell.EventKey) *tcell.EventKey {
 				if pl, err := ui.player.IsPlaying(); err != nil || pl {
 					return
 				}
-				if ss, err := ui.connection.ScanStatus(); err != nil {
-					return
-				} else {
+				if ss, err := ui.connection.ScanStatus(); err == nil {
 					ui.scanning = ss.Scanning
+				} else {
+					return
 				}
 				item, err := ui.player.GetPlayingTrack()
 				if err != nil {
@@ -143,7 +143,8 @@ func (ui *Ui) handlePageInput(event *tcell.EventKey) *tcell.EventKey {
 	return nil
 }
 
-func (ui *Ui) ShowPage(name string) {
+// ShowPage shows a page with the given name
+func (ui *UI) ShowPage(name string) {
 	ui.pages.SwitchToPage(name)
 	ui.menuWidget.SetActivePage(name)
 	_, prim := ui.pages.GetFrontPage()
@@ -153,7 +154,8 @@ func (ui *Ui) ShowPage(name string) {
 	}
 }
 
-func (ui *Ui) Quit() {
+// Quit quits
+func (ui *UI) Quit() {
 	if len(ui.queuePage.queueData.playerQueue) > 0 {
 		ids := make([]string, len(ui.queuePage.queueData.playerQueue))
 		for i, it := range ui.queuePage.queueData.playerQueue {
@@ -173,12 +175,12 @@ func (ui *Ui) Quit() {
 	ui.app.Stop()
 }
 
-func (ui *Ui) handleAddRandomSongs(id string) {
+func (ui *UI) handleAddRandomSongs(id string) {
 	ui.addRandomSongsToQueue(id)
 	ui.queuePage.UpdateQueue()
 }
 
-func (ui *Ui) addRandomSongsToQueue(id string) {
+func (ui *UI) addRandomSongsToQueue(id string) {
 	entities, err := ui.connection.GetRandomSongs(id)
 	if err != nil {
 		ui.logger.Printf("addRandomSongsToQueue %s", err.Error())
@@ -189,7 +191,7 @@ func (ui *Ui) addRandomSongsToQueue(id string) {
 }
 
 // make sure to call ui.QueuePage.UpdateQueue() after this
-func (ui *Ui) addSongToQueue(entity subsonic.Entity) {
+func (ui *UI) addSongToQueue(entity subsonic.Entity) {
 	uri := ui.connection.GetPlayUrl(entity)
 
 	album, err := ui.connection.GetAlbum(entity.Parent)
@@ -232,7 +234,7 @@ func (ui *Ui) addSongToQueue(entity subsonic.Entity) {
 	ui.player.AddToQueue(queueItem)
 }
 
-func (ui *Ui) makeSongHandler(entity subsonic.Entity) func() {
+func (ui *UI) makeSongHandler(entity subsonic.Entity) func() {
 	return func() {
 		uri := ui.connection.GetPlayUrl(entity)
 		if err := ui.player.PlayUri(uri, entity.CoverArtId, entity); err != nil {

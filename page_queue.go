@@ -32,11 +32,12 @@ type queueData struct {
 	// our copy of the queue
 	playerQueue mpvplayer.PlayerQueue
 	// we also need to know which elements are starred
-	starIdList map[string]struct{}
+	starIDList map[string]struct{}
 }
 
 var _ tview.TableContent = (*queueData)(nil)
 
+// QueuePage presents the queue
 type QueuePage struct {
 	Root *tview.Flex
 
@@ -51,7 +52,7 @@ type QueuePage struct {
 	currentLyrics subsonic.StructuredLyrics
 
 	// external refs
-	ui     *Ui
+	ui     *UI
 	logger logger.LoggerInterface
 
 	songInfoTemplate *template.Template
@@ -60,19 +61,19 @@ type QueuePage struct {
 	lyricsCache   Cache[[]subsonic.StructuredLyrics]
 }
 
-var OSTUI_LOGO image.Image
+var ostuiLogo image.Image
 
 // init sets up the default image used for songs for which the server provides
 // no cover art.
 func init() {
 	var err error
-	OSTUI_LOGO, err = png.Decode(bytes.NewReader(_ostui_logo))
+	ostuiLogo, err = png.Decode(bytes.NewReader(_ostuiLogo))
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%v", err)
 	}
 }
 
-func (ui *Ui) createQueuePage() *QueuePage {
+func (ui *UI) createQueuePage() *QueuePage {
 	tmpl := template.New("song info").Funcs(template.FuncMap{
 		"formatTime": func(i int) string {
 			return (time.Duration(i) * time.Second).String()
@@ -162,7 +163,7 @@ func (ui *Ui) createQueuePage() *QueuePage {
 	// Song info
 	queuePage.songInfo = tview.NewTextView()
 	queuePage.songInfo.SetDynamicColors(true).SetScrollable(true)
-	queuePage.songInfo.SetMouseCapture(func(action tview.MouseAction, event *tcell.EventMouse) (tview.MouseAction, *tcell.EventMouse) {
+	queuePage.songInfo.SetMouseCapture(func(action tview.MouseAction, _ *tcell.EventMouse) (tview.MouseAction, *tcell.EventMouse) {
 		return action, nil
 	})
 
@@ -182,7 +183,7 @@ func (ui *Ui) createQueuePage() *QueuePage {
 	queuePage.queueList.SetSelectionChangedFunc(queuePage.changeSelection)
 
 	queuePage.coverArt = tview.NewImage()
-	queuePage.coverArt.SetImage(OSTUI_LOGO)
+	queuePage.coverArt.SetImage(ostuiLogo)
 
 	queuePage.infoFlex = tview.NewFlex().SetDirection(tview.FlexRow).
 		AddItem(queuePage.songInfo, 0, 1, false)
@@ -200,13 +201,13 @@ func (ui *Ui) createQueuePage() *QueuePage {
 
 	// private data
 	queuePage.queueData = queueData{
-		starIdList: ui.starIdList,
+		starIDList: ui.starIDList,
 	}
 
 	coverArtLru := NewLRU(100)
 	queuePage.coverArtCache = NewCache(
 		// zero value
-		OSTUI_LOGO,
+		ostuiLogo,
 		// function that loads assets; can be slow
 		ui.connection.GetCoverArt,
 		// function that gets called when the actual asset is loaded
@@ -215,7 +216,7 @@ func (ui *Ui) createQueuePage() *QueuePage {
 			// If nothing is selected, set the image to the logo
 			if row >= len(queuePage.queueData.playerQueue) || row < 0 {
 				ui.app.QueueUpdate(func() {
-					queuePage.coverArt.SetImage(OSTUI_LOGO)
+					queuePage.coverArt.SetImage(ostuiLogo)
 				})
 				return
 			}
@@ -277,11 +278,11 @@ func (ui *Ui) createQueuePage() *QueuePage {
 func (q *QueuePage) changeSelection(row, column int) {
 	q.songInfo.Clear()
 	if row >= len(q.queueData.playerQueue) || row < 0 || column < 0 {
-		q.coverArt.SetImage(OSTUI_LOGO)
+		q.coverArt.SetImage(ostuiLogo)
 		return
 	}
 	currentSong := q.queueData.playerQueue[row]
-	art := OSTUI_LOGO
+	art := ostuiLogo
 	if currentSong.CoverArtId != "" {
 		art = q.coverArtCache.Get(currentSong.CoverArtId)
 	}
@@ -293,6 +294,7 @@ func (q *QueuePage) changeSelection(row, column int) {
 	_ = q.songInfoTemplate.Execute(q.songInfo, currentSong)
 }
 
+// UpdateQueue updates the queue
 func (q *QueuePage) UpdateQueue() {
 	q.updateQueue()
 }
@@ -320,7 +322,7 @@ func (q *QueuePage) handleDeleteFromQueue() {
 
 // button handler
 func (q *QueuePage) handleToggleStar() {
-	starIdList := q.queueData.starIdList
+	starIDList := q.queueData.starIDList
 
 	currentIndex, err := q.getSelectedItem()
 	if err != nil {
@@ -335,18 +337,18 @@ func (q *QueuePage) handleToggleStar() {
 	}
 
 	// If the song is already in the star list, remove it
-	_, remove := starIdList[entity.Id]
+	_, remove := starIDList[entity.Id]
 
 	// update on server
-	if _, err = q.ui.connection.ToggleStar(entity.Id, starIdList); err != nil {
+	if _, err = q.ui.connection.ToggleStar(entity.Id, starIDList); err != nil {
 		q.ui.showMessageBox("ToggleStar failed")
 		return // fail, assume not toggled
 	}
 
 	if remove {
-		delete(starIdList, entity.Id)
+		delete(starIDList, entity.Id)
 	} else {
-		starIdList[entity.Id] = struct{}{}
+		starIDList[entity.Id] = struct{}{}
 	}
 
 	q.ui.browserPage.UpdateStars()
@@ -449,35 +451,35 @@ func (q *QueuePage) saveQueue(playlistName string) {
 	// a more complex diffing algorithm, and much more code.
 	// Consequently, this version of save() uses the more simple
 	// brute-force approach of always using createPlaylist().
-	songIds := make([]string, len(q.queueData.playerQueue))
+	songIDs := make([]string, len(q.queueData.playerQueue))
 	for i, it := range q.queueData.playerQueue {
-		songIds[i] = it.Id
+		songIDs[i] = it.Id
 	}
 
-	var playlistId string
+	var playlistID string
 	for _, p := range q.ui.playlistPage.playlists {
 		if p.Name == playlistName {
-			playlistId = string(p.Id)
+			playlistID = string(p.Id)
 			break
 		}
 	}
 	var response subsonic.Playlist
 	var err error
-	if playlistId == "" {
+	if playlistID == "" {
 		q.logger.Printf("Saving %d items to playlist %s", len(q.queueData.playerQueue), playlistName)
-		response, err = q.ui.connection.CreatePlaylist("", playlistName, songIds)
+		response, err = q.ui.connection.CreatePlaylist("", playlistName, songIDs)
 	} else {
-		q.logger.Printf("Replacing playlist %s with %d", playlistId, len(q.queueData.playerQueue))
-		response, err = q.ui.connection.CreatePlaylist(playlistId, "", songIds)
+		q.logger.Printf("Replacing playlist %s with %d", playlistID, len(q.queueData.playerQueue))
+		response, err = q.ui.connection.CreatePlaylist(playlistID, "", songIDs)
 	}
 	if err != nil {
 		message := fmt.Sprintf("Error saving queue: %s", err)
 		q.ui.showMessageBox(message)
 		q.logger.Print(message)
 	} else {
-		if playlistId != "" {
+		if playlistID != "" {
 			for i, pl := range q.ui.playlistPage.playlists {
-				if string(pl.Id) == playlistId {
+				if string(pl.Id) == playlistID {
 					q.ui.playlistPage.playlists[i] = response
 					break
 				}
@@ -516,7 +518,7 @@ func (q *queueData) GetCell(row, column int) *tview.TableCell {
 	case 0: // star
 		text := " "
 		color := tcell.ColorDefault
-		if _, starred := q.starIdList[song.Id]; starred {
+		if _, starred := q.starIDList[song.Id]; starred {
 			text = starIcon
 			color = tcell.ColorRed
 		}
@@ -540,8 +542,8 @@ func (q *queueData) GetCell(row, column int) *tview.TableCell {
 			Transparent: true,
 		}
 	case 3: // duration
-		min, sec := iSecondsToMinAndSec(song.Duration)
-		text := fmt.Sprintf("%3d:%02d", min, sec)
+		mn, sec := iSecondsToMinAndSec(song.Duration)
+		text := fmt.Sprintf("%3d:%02d", mn, sec)
 		return &tview.TableCell{
 			Text:        text,
 			Align:       tview.AlignRight,
@@ -572,4 +574,4 @@ var songInfoTemplateString = `[blue::b]Title:[-:-:-:-] [green::i]{{.Title}}[-:-:
 `
 
 //go:embed docs/ostui_logo.png
-var _ostui_logo []byte
+var _ostuiLogo []byte

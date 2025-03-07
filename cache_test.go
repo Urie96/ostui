@@ -14,10 +14,9 @@ func TestNewCache(t *testing.T) {
 		zero := "empty"
 		c := NewCache(
 			zero,
-			func(k string) (string, error) { return zero, nil },
-			func(k, v string) {},
-			func(k string) bool { return false },
-			time.Second,
+			func(_ string) (string, error) { return zero, nil },
+			func(_, _ string) {},
+			func(_ string) string { return "" },
 			&logger,
 		)
 		defer c.Close()
@@ -36,10 +35,9 @@ func TestNewCache(t *testing.T) {
 		zero := -1
 		c := NewCache(
 			zero,
-			func(k string) (int, error) { return zero, nil },
-			func(k string, v int) {},
-			func(k string) bool { return false },
-			time.Second,
+			func(_ string) (int, error) { return zero, nil },
+			func(_ string, _ int) {},
+			func(_ string) string { return "" },
 			&logger,
 		)
 		defer c.Close()
@@ -64,9 +62,8 @@ func TestGet(t *testing.T) {
 		func(k string) (string, error) {
 			return items[k], nil
 		},
-		func(k, v string) {},
-		func(k string) bool { return false },
-		time.Second,
+		func(_, _ string) {},
+		func(_ string) string { return "" },
 		&logger,
 	)
 	defer c.Close()
@@ -95,15 +92,14 @@ func TestCallback(t *testing.T) {
 	expectedV := "1"
 	c := NewCache(
 		zero,
-		func(k string) (string, error) {
+		func(_ string) (string, error) {
 			return expectedV, nil
 		},
 		func(k, v string) {
 			gotK = k
 			gotV = v
 		},
-		func(k string) bool { return false },
-		time.Second,
+		func(_ string) string { return "" },
 		&logger,
 	)
 	defer c.Close()
@@ -125,10 +121,9 @@ func TestClose(t *testing.T) {
 	t.Run("pipeline is closed", func(t *testing.T) {
 		c0 := NewCache(
 			"",
-			func(k string) (string, error) { return "A", nil },
-			func(k, v string) {},
-			func(k string) bool { return false },
-			time.Second,
+			func(_ string) (string, error) { return "A", nil },
+			func(_, _ string) {},
+			func(_ string) string { return "" },
 			&logger,
 		)
 		// Put something in the cache
@@ -154,10 +149,9 @@ func TestClose(t *testing.T) {
 	t.Run("callback gets called back", func(t *testing.T) {
 		c0 := NewCache(
 			"",
-			func(k string) (string, error) { return "", nil },
-			func(k, v string) {},
-			func(k string) bool { return false },
-			time.Second,
+			func(_ string) (string, error) { return "", nil },
+			func(_, _ string) {},
+			func(_ string) string { return "" },
 			&logger,
 		)
 		defer func() {
@@ -177,16 +171,15 @@ func TestInvalidate(t *testing.T) {
 	expected := "1"
 	c := NewCache(
 		zero,
-		func(k string) (string, error) {
+		func(_ string) (string, error) {
 			return expected, nil
 		},
-		func(k, v string) {
+		func(_, v string) {
 			gotV = v
 		},
-		func(k string) bool {
-			return true
+		func(_ string) string {
+			return ""
 		},
-		500*time.Millisecond,
 		&logger,
 	)
 	defer c.Close()
@@ -198,11 +191,6 @@ func TestInvalidate(t *testing.T) {
 		time.Sleep(time.Millisecond)
 		if c.Get("a") != expected {
 			t.Errorf("expected %q, got %q", expected, gotV)
-		}
-		// Give the invalidation time to be called
-		time.Sleep(600 * time.Millisecond)
-		if c.Get("a") != zero {
-			t.Errorf("expected %q, got %q", zero, gotV)
 		}
 	})
 }

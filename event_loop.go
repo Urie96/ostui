@@ -16,7 +16,7 @@ type eventLoop struct {
 	scrobbleSubmissionTimer *time.Timer
 }
 
-func (ui *Ui) initEventLoops() {
+func (ui *UI) initEventLoops() {
 	el := &eventLoop{
 		scrobbleNowPlaying: make(chan string, 5),
 	}
@@ -29,7 +29,7 @@ func (ui *Ui) initEventLoops() {
 	}
 }
 
-func (ui *Ui) runEventLoops() {
+func (ui *UI) runEventLoops() {
 	go ui.logEventLoops()
 	go ui.guiEventLoop()
 	go ui.backgroundEventLoop()
@@ -46,7 +46,7 @@ func (ui *Ui) runEventLoops() {
 // particular to ostui because of how much threading is going on in this
 // application, and in particular, because logPage.Print does UI stuff, which
 // could hang trying to log too many things during this single Print() call.
-func (ui *Ui) logEventLoops() {
+func (ui *UI) logEventLoops() {
 	for {
 		msg := <-ui.logger.Prints
 		// handle log page output
@@ -55,7 +55,7 @@ func (ui *Ui) logEventLoops() {
 }
 
 // handle ui updates
-func (ui *Ui) guiEventLoop() {
+func (ui *UI) guiEventLoop() {
 	ui.addStarredToList()
 	events := 0.0
 	fpsTimer := time.NewTimer(0)
@@ -226,12 +226,12 @@ func (ui *Ui) guiEventLoop() {
 }
 
 // loop for blocking background tasks that would otherwise block the ui
-func (ui *Ui) backgroundEventLoop() {
+func (ui *UI) backgroundEventLoop() {
 	for {
 		select {
-		case songId := <-ui.eventLoop.scrobbleNowPlaying:
+		case songID := <-ui.eventLoop.scrobbleNowPlaying:
 			// scrobble now playing
-			if _, err := ui.connection.ScrobbleSubmission(songId, false); err != nil {
+			if _, err := ui.connection.ScrobbleSubmission(songID, false); err != nil {
 				ui.logger.PrintError("scrobble nowplaying", err)
 			}
 
@@ -251,7 +251,7 @@ func (ui *Ui) backgroundEventLoop() {
 	}
 }
 
-func (ui *Ui) addStarredToList() {
+func (ui *UI) addStarredToList() {
 	starred, err := ui.connection.GetStarred()
 	if err != nil {
 		ui.logger.PrintError("addStarredToList", err)
@@ -260,12 +260,12 @@ func (ui *Ui) addStarredToList() {
 	for _, e := range starred.Songs {
 		// We're storing empty struct as values as we only want the indexes
 		// It's faster having direct index access instead of looping through array values
-		ui.starIdList[e.Id] = struct{}{}
+		ui.starIDList[e.Id] = struct{}{}
 	}
 	for _, e := range starred.Albums {
-		ui.starIdList[e.Id] = struct{}{}
+		ui.starIDList[e.Id] = struct{}{}
 	}
 	for _, e := range starred.Artists {
-		ui.starIdList[e.Id] = struct{}{}
+		ui.starIDList[e.Id] = struct{}{}
 	}
 }

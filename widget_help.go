@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -9,6 +9,7 @@ import (
 	"github.com/rivo/tview"
 )
 
+// HelpWidget is contextual pop-up help text widget
 type HelpWidget struct {
 	Root *tview.Flex
 
@@ -19,10 +20,10 @@ type HelpWidget struct {
 	visible bool
 
 	// external references
-	ui *Ui
+	ui *UI
 }
 
-func (ui *Ui) createHelpWidget() (m *HelpWidget) {
+func (ui *UI) createHelpWidget() (m *HelpWidget) {
 	m = &HelpWidget{
 		ui: ui,
 	}
@@ -46,6 +47,7 @@ func (ui *Ui) createHelpWidget() (m *HelpWidget) {
 	return
 }
 
+// RenderHelp displays the help text for a context
 func (h *HelpWidget) RenderHelp(context string) {
 	leftText := "[::b]Playback[::-]\n" + tview.Escape(strings.TrimSpace(helpPlayback))
 	h.leftColumn.SetText(leftText)

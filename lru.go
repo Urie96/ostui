@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -20,7 +20,7 @@ type node struct {
 	value string
 }
 
-// Create a new LRU managing a map, with a given size
+// NewLRU creates a new LRU managing a map, with a given size
 func NewLRU(size int) LRU {
 	return LRU{
 		lookup: make(map[string]*node),
@@ -30,7 +30,7 @@ func NewLRU(size int) LRU {
 	}
 }
 
-// Updates access for an item, and returns any item that
+// Touch updates access for an item, and returns any item that
 // gets pushed off the end of the LRU
 func (l *LRU) Touch(key string) string {
 	if n, ok := l.lookup[key]; !ok {

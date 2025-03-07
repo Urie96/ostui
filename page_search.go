@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -15,6 +15,7 @@ import (
 	"ser1.net/ostui/subsonic"
 )
 
+// SearchPage searches metadata by genre or name
 type SearchPage struct {
 	Root               *tview.Flex
 	AddToPlaylistModal tview.Primitive
@@ -32,11 +33,11 @@ type SearchPage struct {
 	songs   []subsonic.Entity
 
 	// external refs
-	ui     *Ui
+	ui     *UI
 	logger logger.LoggerInterface
 }
 
-func (ui *Ui) createSearchPage() *SearchPage {
+func (ui *UI) createSearchPage() *SearchPage {
 	searchPage := SearchPage{
 		ui:     ui,
 		logger: ui.logger,
@@ -70,7 +71,7 @@ func (ui *Ui) createSearchPage() *SearchPage {
 	searchPage.searchField = tview.NewInputField().
 		SetLabel("search:").
 		SetFieldBackgroundColor(tcell.ColorBlack).
-		SetDoneFunc(func(key tcell.Key) {
+		SetDoneFunc(func(_ tcell.Key) {
 			searchPage.aproposFocus()
 		})
 
@@ -155,19 +156,18 @@ func (ui *Ui) createSearchPage() *SearchPage {
 					return nil
 				}
 				return event
-			} else {
-				search <- ""
-				searchPage.artistList.Clear()
-				searchPage.artists = make([]subsonic.Artist, 0)
-				searchPage.songList.Clear()
-				searchPage.songs = make([]subsonic.Entity, 0)
-
-				idx := searchPage.albumList.GetCurrentItem()
-				// searchPage.logger.Printf("current item index = %d; albumList len = %d", idx, searchPage.albumList.GetItemCount())
-				queryStr, _ := searchPage.albumList.GetItemText(idx)
-				search <- queryStr
-				return nil
 			}
+			search <- ""
+			searchPage.artistList.Clear()
+			searchPage.artists = make([]subsonic.Artist, 0)
+			searchPage.songList.Clear()
+			searchPage.songs = make([]subsonic.Entity, 0)
+
+			idx := searchPage.albumList.GetCurrentItem()
+			// searchPage.logger.Printf("current item index = %d; albumList len = %d", idx, searchPage.albumList.GetItemCount())
+			queryStr, _ := searchPage.albumList.GetItemText(idx)
+			search <- queryStr
+			return nil
 		}
 
 		switch event.Rune() {
@@ -422,7 +422,7 @@ func (s *SearchPage) addArtistToQueue(entity subsonic.Ider) {
 		return
 	}
 
-	artistId := artist.Id
+	artistID := artist.Id
 	for _, album := range artist.Albums {
 		response, err := s.ui.connection.GetAlbum(album.Id)
 		if err != nil {
@@ -439,12 +439,12 @@ func (s *SearchPage) addArtistToQueue(entity subsonic.Ider) {
 			// Depending on the server implementation, the server may or may not
 			// respond with a list of artists. If either the Artist field matches,
 			// or the artist name is in a list of artists, then we add the song.
-			if e.ArtistId == artistId {
+			if e.ArtistId == artistID {
 				s.ui.addSongToQueue(e)
 				continue
 			}
 			for _, art := range e.Artists {
-				if art.Id == artistId {
+				if art.Id == artistID {
 					s.ui.addSongToQueue(e)
 					break
 				}

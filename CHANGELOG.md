@@ -61,6 +61,7 @@ All notable changes to this project will be documented in this file.
 - Adds a work-around for Navidrome not populating the `albumArtist` field in songs
 - Lyrics uses binary search instead of linear search to find current lyric.
 - A comment in the code inaccurately attributed a problematic gap in the original Subsonic API (corrected in OpenSubsonic) to Navidrome.
+- Hard fork, project renamed
 
 ## [0.1.0] - 2024-10-15
 

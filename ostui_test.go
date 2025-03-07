@@ -15,7 +15,7 @@ import (
 
 // Test initialization of the player
 func TestPlayerInitialization(t *testing.T) {
-	logger := logger.Init()
+	logger := logger.Init("")
 	player, err := mpvplayer.NewPlayer(logger)
 	assert.NoError(t, err, "Player initialization should not return an error")
 	assert.NotNil(t, player, "Player should be initialized")
@@ -52,7 +52,7 @@ func TestMainWithoutTUI(t *testing.T) {
 	}()
 
 	// Set command-line arguments to trigger the help flag
-	os.Args = []string{"doesntmatter", "--config=ostui-example.toml"}
+	os.Args = []string{"doesntmatter", "--config=config-example.toml"}
 
 	main()
 

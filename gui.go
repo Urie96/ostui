@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -14,10 +14,10 @@ import (
 	"ser1.net/ostui/subsonic"
 )
 
-// struct contains all the updatable elements of the Ui
+// UI contains all the updatable elements of the UI
 // TODO (B) Put all "heavy" structures behind a Queue
 // TODO (B) Don't let connection calls hang up the UI
-type Ui struct {
+type UI struct {
 	app   *tview.Application
 	pages *tview.Pages
 
@@ -52,7 +52,7 @@ type Ui struct {
 	selectPlaylistModal  tview.Primitive
 	selectPlaylistWidget *PlaylistSelectionWidget
 
-	starIdList map[string]struct{}
+	starIDList map[string]struct{}
 
 	eventLoop   *eventLoop
 	mpvEvents   chan mpvplayer.UiEvent
@@ -63,8 +63,8 @@ type Ui struct {
 	logger     *logger.Logger
 }
 
+// Page identifiers (use these instead of hardcoding page names for showing/hiding)
 const (
-	// page identifiers (use these instead of hardcoding page names for showing/hiding)
 	PageBrowser   = "browser"
 	PageQueue     = "queue"
 	PagePlaylists = "playlists"
@@ -79,15 +79,16 @@ const (
 	PageSelectPlaylist = "selectPlaylist"
 )
 
+// InitGui inits the gui
 func InitGui(artists []subsonic.Artist,
 	connection *subsonic.Connection,
 	player *mpvplayer.Player,
 	logger *logger.Logger,
-	mprisPlayer *remote.MprisPlayer) (ui *Ui) {
+	mprisPlayer *remote.MprisPlayer) (ui *UI) {
 	// The artists list we get is sparse, containing little more than ID and name.
 	// Details need to be fetched when accessed
-	ui = &Ui{
-		starIdList: map[string]struct{}{},
+	ui = &UI{
+		starIDList: map[string]struct{}{},
 
 		eventLoop: nil, // initialized by initEventLoops()
 		mpvEvents: make(chan mpvplayer.UiEvent, 5),
@@ -109,7 +110,7 @@ func InitGui(artists []subsonic.Artist,
 		SetTextAlign(tview.AlignLeft).
 		SetDynamicColors(true).
 		SetScrollable(false)
-	ui.startStopStatus.SetMouseCapture(func(action tview.MouseAction, event *tcell.EventMouse) (tview.MouseAction, *tcell.EventMouse) {
+	ui.startStopStatus.SetMouseCapture(func(action tview.MouseAction, _ *tcell.EventMouse) (tview.MouseAction, *tcell.EventMouse) {
 		return action, nil
 	})
 
@@ -206,7 +207,8 @@ func InitGui(artists []subsonic.Artist,
 	return ui
 }
 
-func (ui *Ui) Run() error {
+// Run runs the UI
+func (ui *UI) Run() error {
 	// receive events from mpv wrapper
 	ui.player.RegisterEventConsumer(ui)
 
@@ -220,7 +222,8 @@ func (ui *Ui) Run() error {
 	return ui.app.Run()
 }
 
-func (ui *Ui) ShowHelp() {
+// ShowHelp displays the help widget
+func (ui *UI) ShowHelp() {
 	activePage := ui.menuWidget.GetActivePage()
 	ui.helpWidget.RenderHelp(activePage)
 
@@ -230,24 +233,27 @@ func (ui *Ui) ShowHelp() {
 	ui.helpWidget.visible = true
 }
 
-func (ui *Ui) CloseHelp() {
+// CloseHelp closes the help widget
+func (ui *UI) CloseHelp() {
 	ui.helpWidget.visible = false
 	ui.pages.HidePage(PageHelpBox)
 }
 
-func (ui *Ui) ShowSelectPlaylist() {
+// ShowSelectPlaylist opens the playlist page
+func (ui *UI) ShowSelectPlaylist() {
 	ui.pages.ShowPage(PageSelectPlaylist)
 	ui.pages.SendToFront(PageSelectPlaylist)
 	ui.app.SetFocus(ui.selectPlaylistModal)
 	ui.selectPlaylistWidget.visible = true
 }
 
-func (ui *Ui) CloseSelectPlaylist() {
+// CloseSelectPlaylist closes the playlist
+func (ui *UI) CloseSelectPlaylist() {
 	ui.pages.HidePage(PageSelectPlaylist)
 	ui.selectPlaylistWidget.visible = false
 }
 
-func (ui *Ui) showMessageBox(text string) {
+func (ui *UI) showMessageBox(text string) {
 	ui.pages.ShowPage(PageMessageBox)
 	ui.messageBox.SetText(text)
 	ui.app.SetFocus(ui.messageBox)

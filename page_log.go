@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -9,16 +9,17 @@ import (
 	"github.com/rivo/tview"
 )
 
+// LogPage is a TUI element that shows log messages
 type LogPage struct {
 	Root *tview.Flex
 
 	logList *tview.List
 
 	// external refs
-	ui *Ui
+	ui *UI
 }
 
-func (ui *Ui) createLogPage() *LogPage {
+func (ui *UI) createLogPage() *LogPage {
 	logPage := LogPage{
 		ui: ui,
 	}
@@ -32,6 +33,7 @@ func (ui *Ui) createLogPage() *LogPage {
 	return &logPage
 }
 
+// Print writes a message to the log
 func (l *LogPage) Print(line string) {
 	l.ui.app.QueueUpdateDraw(func() {
 		line := time.Now().Local().Format("(15:04:05) ") + line

@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -10,7 +10,7 @@ import (
 	"ser1.net/ostui/subsonic"
 )
 
-// TODO (B) Test against Navidrome, which is returning different playlists than gonic
+// PlaylistPage displays the playlists
 type PlaylistPage struct {
 	Root                *tview.Flex
 	NewPlaylistModal    tview.Primitive
@@ -22,11 +22,13 @@ type PlaylistPage struct {
 	playlists        []subsonic.Playlist
 
 	// external refs
-	ui     *Ui
+	ui     *UI
 	logger logger.LoggerInterface
 }
 
-func (ui *Ui) createPlaylistPage() *PlaylistPage {
+// TODO (B) Test against Navidrome, which is returning different playlists than gonic
+
+func (ui *UI) createPlaylistPage() *PlaylistPage {
 	playlistPage := PlaylistPage{
 		ui:        ui,
 		logger:    ui.logger,
@@ -175,14 +177,17 @@ func (ui *Ui) createPlaylistPage() *PlaylistPage {
 	return &playlistPage
 }
 
+// IsNewPlaylistInputFocused returns true if the new playlist input field is focused
 func (p *PlaylistPage) IsNewPlaylistInputFocused(focused tview.Primitive) bool {
 	return focused == p.newPlaylistInput
 }
 
+// GetCount get the item count
 func (p *PlaylistPage) GetCount() int {
 	return p.playlistList.GetItemCount()
 }
 
+// UpdatePlaylists updates the playlist list from the server
 func (p *PlaylistPage) UpdatePlaylists() {
 	playlists, err := p.ui.connection.GetPlaylists()
 	if err != nil {
@@ -196,7 +201,7 @@ func (p *PlaylistPage) UpdatePlaylists() {
 	}
 }
 
-func (p *PlaylistPage) addPlaylist(playlist subsonic.Playlist) {
+func (p *PlaylistPage) addPlaylist(_ subsonic.Playlist) {
 	// Rather than getting the current selected, let's use the features of closures.
 }
 

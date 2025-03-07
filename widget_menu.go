@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -10,6 +10,7 @@ import (
 	"github.com/rivo/tview"
 )
 
+// MenuWidget is the page selector
 type MenuWidget struct {
 	Root *tview.Flex
 
@@ -23,9 +24,10 @@ type MenuWidget struct {
 	quitActiveStyle tcell.Style
 
 	// external references
-	ui *Ui
+	ui *UI
 }
 
+// Constants for referencing specific pages
 const (
 	PAGE_BROWSER = iota
 	PAGE_QUEUE
@@ -36,7 +38,7 @@ const (
 
 var buttonOrder = []string{PageBrowser, PageQueue, PagePlaylists, PageSearch, PageLog}
 
-func (ui *Ui) createMenuWidget() (m *MenuWidget) {
+func (ui *UI) createMenuWidget() (m *MenuWidget) {
 	m = &MenuWidget{
 		activeButton: buttonOrder[PAGE_BROWSER],
 		buttons:      make(map[string]*tview.Button),
@@ -121,6 +123,7 @@ func (m *MenuWidget) updatePageButtons() {
 	}
 }
 
+// SetActivePage switches the UI display to a specific page
 func (m *MenuWidget) SetActivePage(name string) {
 	if _, ok := m.buttons[name]; !ok {
 		return // invalid button name
@@ -130,6 +133,7 @@ func (m *MenuWidget) SetActivePage(name string) {
 	m.updatePageButtons()
 }
 
+// GetActivePage returns the name of the currently active page
 func (m *MenuWidget) GetActivePage() string {
 	return m.activeButton
 }

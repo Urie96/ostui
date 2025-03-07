@@ -36,19 +36,20 @@ var osExit = os.Exit  // A variable to allow mocking os.Exit in tests
 var headlessMode bool // This can be set to true during tests
 var testMode bool     // This can be set to true during tests, too
 
+// DEVELOPMENT in case no version can be identified
 const DEVELOPMENT = "development"
 
 // APIVersion is the OpenSubsonic API version we talk, communicated to the server
 const APIVersion = "1.8.0"
 
 // Name is the client name we tell the server
-var Name string = "ostui"
+var Name = "ostui"
 
 // Version is the program version; usually set from BuildInfo
-var Version string = DEVELOPMENT
+var Version = DEVELOPMENT
 
 func readConfig(configFile *string) error {
-	required_properties := []string{"auth.username", "auth.password", "server.host"}
+	requiredProperties := []string{"auth.username", "auth.password", "server.host"}
 
 	if configFile != nil && *configFile != "" {
 		// use custom config file
@@ -64,13 +65,13 @@ func readConfig(configFile *string) error {
 	// read it
 	err := viper.ReadInConfig()
 	if err != nil {
-		return fmt.Errorf("Config file error: %s\n", err)
+		return fmt.Errorf("config file error: %s", err)
 	}
 
 	// validate
-	for _, prop := range required_properties {
+	for _, prop := range requiredProperties {
 		if !viper.IsSet(prop) {
-			return fmt.Errorf("Config property %s is required\n", prop)
+			return fmt.Errorf("config property %s is required", prop)
 		}
 	}
 

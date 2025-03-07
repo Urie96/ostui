@@ -21,7 +21,7 @@ tasks:
         fi
 
         go test .
-        go tool github.com/mgechev/revive
+        go tool github.com/mgechev/revive -config .revive.toml
         go tool golang.org/x/vuln/cmd/govulncheck
         # When it's in Alpine:
         #markdownlint README.md

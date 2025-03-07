@@ -7,9 +7,10 @@ import (
 	"github.com/rivo/tview"
 )
 
+// PlaylistSelectionWidget is a pop-up to allow users to select a playlist
 type PlaylistSelectionWidget struct {
 	Root             *tview.Flex
-	ui               *Ui
+	ui               *UI
 	inputField       *tview.InputField
 	overwrite        *tview.Checkbox
 	accept           *tview.Button
@@ -20,7 +21,7 @@ type PlaylistSelectionWidget struct {
 
 // createPlaylistSelectionWidget creates the widget and sets up all of the
 // behaviors, including the key bindings.
-func (ui *Ui) createPlaylistSelectionWidget() (m *PlaylistSelectionWidget) {
+func (ui *UI) createPlaylistSelectionWidget() (m *PlaylistSelectionWidget) {
 	m = &PlaylistSelectionWidget{
 		ui: ui,
 	}
@@ -66,7 +67,7 @@ func (ui *Ui) createPlaylistSelectionWidget() (m *PlaylistSelectionWidget) {
 		}
 		return rv
 	}).SetFieldTextColor(tcell.ColorBlack)
-	m.inputField.SetDoneFunc(func(key tcell.Key) {
+	m.inputField.SetDoneFunc(func(_ tcell.Key) {
 		m.focusNext(nil)
 	})
 	// TODO (D) createPlaylist could have autocomplete, but it interferes with the list navigation.
@@ -127,9 +128,8 @@ func (ui *Ui) createPlaylistSelectionWidget() (m *PlaylistSelectionWidget) {
 			case tcell.KeyTab:
 				if event.Modifiers()&tcell.ModShift != 0 {
 					return m.focusPrev(event)
-				} else {
-					return m.focusNext(event)
 				}
+				return m.focusNext(event)
 			case tcell.KeyBacktab:
 				return m.focusPrev(event)
 			case tcell.KeyESC:
@@ -167,9 +167,8 @@ func (ui *Ui) createPlaylistSelectionWidget() (m *PlaylistSelectionWidget) {
 		case tcell.KeyTab:
 			if event.Modifiers()&tcell.ModShift != 0 {
 				return m.focusPrev(event)
-			} else {
-				return m.focusNext(event)
 			}
+			return m.focusNext(event)
 		case tcell.KeyBacktab:
 			return m.focusPrev(event)
 		case tcell.KeyDown:
