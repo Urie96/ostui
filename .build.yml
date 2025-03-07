@@ -1,8 +1,10 @@
-image: alpine/edge
+image: archlinux
 packages:
     - go>=1.24.0
     - gnupg
+    - git
     - mpv
+    - markdownlint-cli
 sources: 
     - https://git.sr.ht/~ser/ostui
 secrets:
@@ -24,8 +26,7 @@ tasks:
         go test .
         go tool github.com/mgechev/revive -config .revive.toml
         go tool golang.org/x/vuln/cmd/govulncheck
-        # When it's in Alpine:
-        #markdownlint README.md
+        markdownlint --disable MD040 MD049 -- README.md
 
     - build: |
         cd ${PROJ}

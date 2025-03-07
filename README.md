@@ -3,7 +3,7 @@
 *ostui* is a terminal client for *sonic music servers, inspired by ncmpcpp and
 musickube.
 
-[![Build status](https://builds.sr.ht/~ser/ostui/.build.yml.svg)](https://builds.sr.ht/~ser/ostui/.build.yml?) ★ [Releases](https://downloads.ser1.net/software/ostui/) ★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui) ★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip) ★[Software metrics](https://hg.sr.ht/~ser/ostui/browse/METRICS.md?rev=tip) ★ [Issues](https://todo.sr.ht/~ser/ostui) ★ [Mailing List](https://lists.sr.ht/~ser/ostui) ★ [![Go Report Card](https://goreportcard.com/badge/ser1.net/ostui)](https://goreportcard.com/report/ser1.net/ostui) 
+[![Build status](https://builds.sr.ht/~ser/ostui/.build.yml.svg)](https://builds.sr.ht/~ser/ostui/.build.yml?) ★ [Releases](https://downloads.ser1.net/software/ostui/) ★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui) ★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip) ★[Software metrics](https://hg.sr.ht/~ser/ostui/browse/METRICS.md?rev=tip) ★ [Issues](https://todo.sr.ht/~ser/ostui) ★ [Mailing List](https://lists.sr.ht/~ser/ostui) ★ [![Go Report Card](https://goreportcard.com/badge/ser1.net/ostui)](https://goreportcard.com/report/ser1.net/ostui)
 
 ## Features
 
@@ -52,6 +52,7 @@ There are four ways to install ostui:
   possible.
 - The Go Way: `go install ser1.net/ostui@latest`
 - From source:
+
   ```
   # Either grab a sourcecode tarball -- pick your version
   curl -L -o ostui.tgz https://hg.sr.ht/~ser/ostui/archive/v0.1.0.tar.gz
@@ -67,7 +68,7 @@ Note that this project depends on libraries that have C bindings to native
 libraries: mpv and ncurses. Because of this, it can take a while to compile the
 first time. If you're used to blindingly fast Go build speeds, be patient the
 first time.
- 
+
 ### Runtime Dependencies
 
 - [mpv](https://mpv.io)
@@ -240,15 +241,15 @@ project goals. You'll need:
 
 - [Go](https://golang.org)
 - [markdownlint](https://github.com/igorshubovych/markdownlint-cli) for running the markdown linting test
-- [golangci-lint](https://github.com/golangci/golangci-lint) for linting the Go code
+- [revive](https://revive.run) for linting the Go code
 
 Please base your PRs against the `main` branch.
 
 Note that the CI has a `test` section, in which it runs:
 
 - `go test ./...`
-- `golangci-lint run`
-- `markdownlint README.md`
+- `revive --config .revive.toml`
+- `markdownlint --disable MD049 MD040 -- README.md`
 
 If you run these yourself before contributing patches, it will vastly increase
 the odds I'll pull the patch faster.
@@ -269,8 +270,6 @@ These flags are useful for performance debugging and analysis.
 ### Debugging and Logs
 
 View logs and error messages in the log view by pressing `4`. This can help diagnose issues with server connections, playback, or other functionalities.
-
-## Contributing
 
 ## Challenges
 
@@ -358,7 +357,7 @@ Sabbath".
 3. OSA claims that `getIndexes` returns "a list of authors." In Navidrome, this
    is mostly true, in that the returned object IDs are indeed artist IDs; in gonic,
    this is not true, and the IDs returned can be used only with
-   `getMusicDirectory`. 
+   `getMusicDirectory`.
 4. `getMusicDirectory` could be either an artist, an album, or any other folder
    in the filesystem
 
@@ -384,7 +383,7 @@ music and providing a virtual structure for them -- perhaps one built on
 filesystem hierarchy.
 
 ### OpenSubsonic's Impossible Position
-  
+
 The OpenSubsonic API, in attempting to serve two masters (following the inventor
 of the API, Subsonic, and yet trying to be a formal specification) can be
 ambiguously interpreted, leading to different behaviors by different servers.
@@ -452,7 +451,6 @@ The implementation will consist of four components, two of which are in place.
 - [ ] Hooking all TUI user interactions to the LRU cache, so that no user action
   is ever blocking.
 
-
 ## Credits
 
 ostui is a hard fork of [stmps](https://github.com/spezifisch/stmps), which is
@@ -463,7 +461,7 @@ justifications for the fork are:
 - I want a client that **specifically** tries to follow the OpenSubsonic API
   definitions, and not any specific client behavior.
 - There are a number of issues with OSAPI servers, described in
-  [Challenges](#Challenges) section, that osapi attempts to work around with the
+  [Challenges](#challenges) section, that osapi attempts to work around with the
   objective of supporting a rich feature set regardless of the server.
 - I'm willing to make major, destructive changes to the code base to address
   some issues. This sometimes means big change sets, and a _lot_ of work for a
@@ -471,7 +469,6 @@ justifications for the fork are:
   communication, collaboration, and review work, or a hard fork. The
   collaboration part wasn't working out well, and frankly trying to review and
   merge patches at the rate I was submitting PRs was overwhelming.
-
 
 ## Licensing
 
