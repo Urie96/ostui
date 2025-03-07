@@ -18,7 +18,7 @@ tasks:
     - test: |
         cd ${PROJ}
         if [[ -n "$GIT_REF" ]]; then
-            export VERSION=$(git ls-remote | grep $(git ls-remote | grep $GIT_REF | cut -f1) | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         else
             export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         fi
@@ -31,7 +31,7 @@ tasks:
     - build: |
         cd ${PROJ}
         if [[ -n "$GIT_REF" ]]; then
-            export VERSION=$(git ls-remote | grep $(git ls-remote | grep $GIT_REF | cut -f1) | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         else
             export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         fi
@@ -50,7 +50,7 @@ tasks:
     - upload: |
         cd ${PROJ}
         if [[ -n "$GIT_REF" ]]; then
-            export VERSION=$(git ls-remote | grep $(git ls-remote | grep $GIT_REF | cut -f1) | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         else
             export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         fi
