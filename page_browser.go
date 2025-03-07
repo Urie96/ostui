@@ -8,8 +8,8 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
-	"github.com/spezifisch/stmps/logger"
-	"github.com/spezifisch/stmps/subsonic"
+	"ser1.net/ostui/logger"
+	"ser1.net/ostui/subsonic"
 )
 
 type BrowserPage struct {

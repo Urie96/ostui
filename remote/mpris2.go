@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package remote
@@ -10,7 +10,7 @@ import (
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/introspect"
 	"github.com/godbus/dbus/v5/prop"
-	"github.com/spezifisch/stmps/logger"
+	"ser1.net/ostui/logger"
 )
 
 type MprisPlayer struct {
@@ -60,8 +60,8 @@ func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface
 		"CanQuit":             {Value: false, Writable: false, Emit: prop.EmitFalse, Callback: nil},
 		"CanRaise":            {Value: false, Writable: false, Emit: prop.EmitFalse, Callback: nil},
 		"HasTrackList":        {Value: false, Writable: false, Emit: prop.EmitFalse, Callback: nil},
-		"Identity":            {Value: "stmps", Writable: false, Emit: prop.EmitFalse, Callback: nil},
-		"IconName":            {Value: "stmps-icon", Writable: false, Emit: prop.EmitFalse, Callback: nil},
+		"Identity":            {Value: "ostui", Writable: false, Emit: prop.EmitFalse, Callback: nil},
+		"IconName":            {Value: "ostui-icon", Writable: false, Emit: prop.EmitFalse, Callback: nil},
 		"SupportedUriSchemes": {Value: []string{}, Writable: false, Emit: prop.EmitFalse, Callback: nil},
 		"SupportedMimeTypes":  {Value: []string{}, Writable: false, Emit: prop.EmitFalse, Callback: nil},
 	}
@@ -139,7 +139,7 @@ func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface
 	}
 
 	// our unique name
-	name := "org.mpris.MediaPlayer2.stmps"
+	name := "org.mpris.MediaPlayer2.ostui"
 	reply, err := conn.RequestName(name, dbus.NameFlagDoNotQueue)
 	if err != nil {
 		logger_.PrintError("conn.RequestName error", err)

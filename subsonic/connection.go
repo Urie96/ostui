@@ -19,7 +19,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/spezifisch/stmps/logger"
+	"ser1.net/ostui/logger"
 )
 
 const MAX_RANDOM_SONGS = 50

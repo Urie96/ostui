@@ -25,6 +25,14 @@ All notable changes to this project will be documented in this file.
 - Entity list wasn't advancing the cursor
 - Only adds lyrics support if the server has the OpenSubsonic lyrics extension
 - Update README to reflect removing background playlist syncing
+- Make sure to clear lyrics when the next song has none
+- Wrong item being starred in browser (indexing bug introduced earlier)
+- Entities (songs) names weren't being formatted, e.g. star added. Again, another regression.
+- Adding playlist to queue wasn't working (regression)
+- If a song wasn't playing, the scanning status widget wasn't being updated since it was driven by mpv events
+- It should not be an error if a startScan call response returns "scanning: false".
+- The logger could get jammed up by too many messages and cause a race condition with the UI loop
+- Lyrics weren't being cleared when songs changed, and song #1 had lyrics but song #2 didn't. This only happened when the song change was automatic.
 
 ### ⚙️ Miscellaneous Tasks
 
@@ -36,6 +44,7 @@ All notable changes to this project will be documented in this file.
 - Fetch version information from build info
 - Search now pro-actively searches until no more results are returned. It still queries in batches of 20, and updates the list(s) as results are available.
 - Concurrent album art and lyrics fetching; should improve UI lag on slow server responses
+- Parameter to enable logging messages to a file
 
 ### Adds
 
@@ -51,6 +60,7 @@ All notable changes to this project will be documented in this file.
 - Display the song genre, or the album genre if the server doesn't provide song-level genres
 - Adds a work-around for Navidrome not populating the `albumArtist` field in songs
 - Lyrics uses binary search instead of linear search to find current lyric.
+- A comment in the code inaccurately attributed a problematic gap in the original Subsonic API (corrected in OpenSubsonic) to Navidrome.
 
 ## [0.1.0] - 2024-10-15
 

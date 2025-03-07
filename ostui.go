@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -15,11 +15,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/spezifisch/stmps/logger"
-	"github.com/spezifisch/stmps/mpvplayer"
-	"github.com/spezifisch/stmps/remote"
-	"github.com/spezifisch/stmps/subsonic"
 	tviewcommand "github.com/spezifisch/tview-command"
+	"ser1.net/ostui/logger"
+	"ser1.net/ostui/mpvplayer"
+	"ser1.net/ostui/remote"
+	"ser1.net/ostui/subsonic"
 
 	// TODO consider replacing viper with claptrap
 	"github.com/spf13/viper"
@@ -29,6 +29,8 @@ import (
 // TODO (A) Add mocking library
 // TODO (C) Get unit tests up to some non-embarassing percentage
 // TODO (C) Support "Download" for songs, albums, artists, and playlists
+// TODO (D) Change the flags library to claptrap
+// TODO (A) Allow fetching credentials from a secret service
 
 var osExit = os.Exit  // A variable to allow mocking os.Exit in tests
 var headlessMode bool // This can be set to true during tests
@@ -40,7 +42,7 @@ const DEVELOPMENT = "development"
 const APIVersion = "1.8.0"
 
 // Name is the client name we tell the server
-var Name string = "stmps"
+var Name string = "ostui"
 
 // Version is the program version; usually set from BuildInfo
 var Version string = DEVELOPMENT
@@ -53,12 +55,9 @@ func readConfig(configFile *string) error {
 		viper.SetConfigFile(*configFile)
 	} else {
 		// lookup default dirs
-		// TODO (D) The config name should be stmps; changing it will screw up users unless we migrate it automagically
-		viper.SetConfigName("stmp")
+		viper.SetConfigName("config")
 		viper.SetConfigType("toml")
-		// TODO The config file should also be stmps. Again, disruptive for users.
-		viper.AddConfigPath("$HOME/.config/stmp")
-		viper.AddConfigPath("$HOME/.config/stmps")
+		viper.AddConfigPath("$HOME/.config/ostui")
 		viper.AddConfigPath(".")
 	}
 
@@ -134,7 +133,7 @@ func main() {
 	memprofile := flag.String("memprofile", "", "write memory profile to `file`")
 	logFile := flag.String("logfile", "", "Also write log messages to this file")
 	configFile := flag.String("config", "", "use config `file`")
-	version := flag.Bool("version", false, "print the stmps version and exit")
+	version := flag.Bool("version", false, "print the ostui version and exit")
 
 	flag.Parse()
 	if *help {
@@ -148,7 +147,7 @@ func main() {
 		}
 	}
 	if *version {
-		fmt.Printf("stmps %s", Version)
+		fmt.Printf("ostui %s", Version)
 		osExit(0)
 	}
 

@@ -1,0 +1,71 @@
+image: alpine/edge
+packages:
+    - go>=1.24.0
+    - gnupg
+sources: 
+    - https://git.sr.ht/~ser/ostui
+secrets:
+    - 45926939-38b0-4e7f-bfa5-1a5b5786a773
+    - d7d86c19-5b94-4c65-bf07-b8b30f55bd63
+environment:
+    PROJ: ostui
+    BIN: ostui
+    TARGETS: linux:amd64 linux:arm64 darwin:arm64 darwin:amd64
+tasks:
+    - test: |
+        cd ${PROJ}
+        if [[ -n "$GIT_REF" ]]; then
+            export VERSION=$(git ls-remote | grep $(git ls-remote | grep $GIT_REF | cut -f1) | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        else
+            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        fi
+
+        go test .
+        go tool github.com/mgechev/revive
+        go tool golang.org/x/vuln/cmd/govulncheck
+        # When it's in Alpine:
+        #markdownlint README.md
+
+    - build: |
+        cd ${PROJ}
+        if [[ -n "$GIT_REF" ]]; then
+            export VERSION=$(git ls-remote | grep $(git ls-remote | grep $GIT_REF | cut -f1) | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        else
+            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        fi
+        [[ $VERSION == "" ]] && VERSION=dev
+        BUILDDATE=`date +%Y-%m-%dT%H%M%S`
+        for T in ${TARGETS}; do
+            PARTS=($(echo $T | tr ':' '\n'))
+            GOOS=${PARTS[0]}
+            GOARCH=${PARTS[1]}
+            GOARM=${PARTS[2]}
+            ASSET=${BIN}_${GOARCH}${GOARM}_${VERSION}
+            go build -ldflags "-X main.Version=${VERSION} -X main.BuildDate=${BUILDDATE} -s -w" -v -o ${BIN} .
+            mv ${BIN} ${ASSET}
+        done
+
+    - upload: |
+        cd ${PROJ}
+        if [[ -n "$GIT_REF" ]]; then
+            export VERSION=$(git ls-remote | grep $(git ls-remote | grep $GIT_REF | cut -f1) | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        else
+            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        fi
+        [[ $VERSION == "" ]] && exit
+        PROJURL="https://downloads.ser1.net/files/${PROJ}/"
+        [[ `curl --netrc-file ~/.downloads -X PROPFIND $PROJURL` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${PROJURL}
+        for T in ${TARGETS}; do
+            PARTS=($(echo $T | tr ':' '\n'))
+            GOOS=${PARTS[0]}
+            GOARCH=${PARTS[1]}
+            GOARM=${PARTS[2]}
+            ASSET=${PROJ}_${GOARCH}${GOARM}_${VERSION}
+            LATEST=$(<<<$ASSET sed "s/${VERSION}/latest/")
+            gzip ${ASSET}
+            gpg -b --local-user ECE3F91E646A3FAB5D4DED0F5E0D7ABD6668FDD1 ${ASSET}.gz
+            curl --netrc-file ~/.downloads -T ${ASSET}.gz ${PROJURL}${LATEST}.gz
+            curl --netrc-file ~/.downloads -T ${ASSET}.gz.sig ${PROJURL}${LATEST}.gz.sig
+            curl --netrc-file ~/.downloads -T ${ASSET}.gz ${PROJURL}
+            curl --netrc-file ~/.downloads -T ${ASSET}.gz.sig ${PROJURL}
+        done

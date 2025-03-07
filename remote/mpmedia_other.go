@@ -9,7 +9,7 @@ package remote
 import (
 	"errors"
 
-	"github.com/spezifisch/stmps/logger"
+	"ser1.net/ostui/logger"
 )
 
 func RegisterMPMediaHandler(_ ControlledPlayer, _ logger.LoggerInterface) error {

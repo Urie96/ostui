@@ -7,8 +7,8 @@ import (
 	"fmt"
 
 	"github.com/rivo/tview"
-	"github.com/spezifisch/stmps/mpvplayer"
-	"github.com/spezifisch/stmps/subsonic"
+	"ser1.net/ostui/mpvplayer"
+	"ser1.net/ostui/subsonic"
 )
 
 func makeModal(p tview.Primitive, width, height int) tview.Primitive {

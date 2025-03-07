@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/spezifisch/stmps/mpvplayer"
+	"ser1.net/ostui/mpvplayer"
 )
 
 type eventLoop struct {
@@ -43,7 +43,7 @@ func (ui *Ui) runEventLoops() {
 // size really, absurdly large, but this still wouldn't be a guarantee. This may
 // not be the most efficient implementation, but it ensures that the application
 // will never hang because of chatty logging (as during DEBUG). This problem is
-// particular to stmps because of how much threading is going on in this
+// particular to ostui because of how much threading is going on in this
 // application, and in particular, because logPage.Print does UI stuff, which
 // could hang trying to log too many things during this single Print() call.
 func (ui *Ui) logEventLoops() {

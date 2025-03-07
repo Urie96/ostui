@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -16,9 +16,9 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
-	"github.com/spezifisch/stmps/logger"
-	"github.com/spezifisch/stmps/mpvplayer"
-	"github.com/spezifisch/stmps/subsonic"
+	"ser1.net/ostui/logger"
+	"ser1.net/ostui/mpvplayer"
+	"ser1.net/ostui/subsonic"
 )
 
 // columns: star, title, artist, duration
@@ -60,13 +60,13 @@ type QueuePage struct {
 	lyricsCache   Cache[[]subsonic.StructuredLyrics]
 }
 
-var STMPS_LOGO image.Image
+var OSTUI_LOGO image.Image
 
 // init sets up the default image used for songs for which the server provides
 // no cover art.
 func init() {
 	var err error
-	STMPS_LOGO, err = png.Decode(bytes.NewReader(_stmps_logo))
+	OSTUI_LOGO, err = png.Decode(bytes.NewReader(_ostui_logo))
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%v", err)
 	}
@@ -182,7 +182,7 @@ func (ui *Ui) createQueuePage() *QueuePage {
 	queuePage.queueList.SetSelectionChangedFunc(queuePage.changeSelection)
 
 	queuePage.coverArt = tview.NewImage()
-	queuePage.coverArt.SetImage(STMPS_LOGO)
+	queuePage.coverArt.SetImage(OSTUI_LOGO)
 
 	queuePage.infoFlex = tview.NewFlex().SetDirection(tview.FlexRow).
 		AddItem(queuePage.songInfo, 0, 1, false)
@@ -206,7 +206,7 @@ func (ui *Ui) createQueuePage() *QueuePage {
 	coverArtLru := NewLRU(100)
 	queuePage.coverArtCache = NewCache(
 		// zero value
-		STMPS_LOGO,
+		OSTUI_LOGO,
 		// function that loads assets; can be slow
 		ui.connection.GetCoverArt,
 		// function that gets called when the actual asset is loaded
@@ -215,7 +215,7 @@ func (ui *Ui) createQueuePage() *QueuePage {
 			// If nothing is selected, set the image to the logo
 			if row >= len(queuePage.queueData.playerQueue) || row < 0 {
 				ui.app.QueueUpdate(func() {
-					queuePage.coverArt.SetImage(STMPS_LOGO)
+					queuePage.coverArt.SetImage(OSTUI_LOGO)
 				})
 				return
 			}
@@ -277,11 +277,11 @@ func (ui *Ui) createQueuePage() *QueuePage {
 func (q *QueuePage) changeSelection(row, column int) {
 	q.songInfo.Clear()
 	if row >= len(q.queueData.playerQueue) || row < 0 || column < 0 {
-		q.coverArt.SetImage(STMPS_LOGO)
+		q.coverArt.SetImage(OSTUI_LOGO)
 		return
 	}
 	currentSong := q.queueData.playerQueue[row]
-	art := STMPS_LOGO
+	art := OSTUI_LOGO
 	if currentSong.CoverArtId != "" {
 		art = q.coverArtCache.Get(currentSong.CoverArtId)
 	}
@@ -571,5 +571,5 @@ var songInfoTemplateString = `[blue::b]Title:[-:-:-:-] [green::i]{{.Title}}[-:-:
 [blue::b]Year:[-:-:-:-] [::i]{{.GetYear}}[-:-:-:-]  [blue::b]Genre[-:-:-] [::i]{{.GetGenre}}[-:-:-:-]
 `
 
-//go:embed docs/stmps_logo.png
-var _stmps_logo []byte
+//go:embed docs/ostui_logo.png
+var _ostui_logo []byte

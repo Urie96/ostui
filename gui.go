@@ -8,10 +8,10 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
-	"github.com/spezifisch/stmps/logger"
-	"github.com/spezifisch/stmps/mpvplayer"
-	"github.com/spezifisch/stmps/remote"
-	"github.com/spezifisch/stmps/subsonic"
+	"ser1.net/ostui/logger"
+	"ser1.net/ostui/mpvplayer"
+	"ser1.net/ostui/remote"
+	"ser1.net/ostui/subsonic"
 )
 
 // struct contains all the updatable elements of the Ui

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/spezifisch/stmps/logger"
+	"ser1.net/ostui/logger"
 )
 
 func TestNewCache(t *testing.T) {

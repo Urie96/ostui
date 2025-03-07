@@ -23,7 +23,7 @@ import (
 	"log"
 	"unsafe"
 
-	"github.com/spezifisch/stmps/logger"
+	"ser1.net/ostui/logger"
 )
 
 // os_remote_command_callback is called by Objective-C when incoming OS media commands are received.

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/spezifisch/stmps/logger"
+	"ser1.net/ostui/logger"
 )
 
 // Cache fetches assets and holds a copy, returning them on request.
@@ -19,7 +19,7 @@ import (
 // allows Cache to manage the cache size by removing cached invalid objects.
 //
 // Caches are indexed by strings, because. They don't have to be, but
-// stmps doesn't need them to be anything different.
+// ostui doesn't need them to be anything different.
 type Cache[T any] struct {
 	zero       T
 	cache      map[string]T

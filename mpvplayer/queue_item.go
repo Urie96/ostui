@@ -4,7 +4,7 @@
 package mpvplayer
 
 import (
-	"github.com/spezifisch/stmps/remote"
+	"ser1.net/ostui/remote"
 )
 
 type QueueItem struct {

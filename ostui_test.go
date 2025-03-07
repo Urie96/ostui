@@ -8,9 +8,9 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/spezifisch/stmps/logger"
-	"github.com/spezifisch/stmps/mpvplayer"
 	"github.com/stretchr/testify/assert"
+	"ser1.net/ostui/logger"
+	"ser1.net/ostui/mpvplayer"
 )
 
 // Test initialization of the player
@@ -52,7 +52,7 @@ func TestMainWithoutTUI(t *testing.T) {
 	}()
 
 	// Set command-line arguments to trigger the help flag
-	os.Args = []string{"doesntmatter", "--config=stmp-example.toml"}
+	os.Args = []string{"doesntmatter", "--config=ostui-example.toml"}
 
 	main()
 
@@ -61,7 +61,6 @@ func TestMainWithoutTUI(t *testing.T) {
 	}
 }
 
-// Regression test for https://github.com/spezifisch/stmps/issues/70
 func TestMainWithConfigFileEmptyString(t *testing.T) {
 	// Reset flags before each test
 	flag.CommandLine = flag.NewFlagSet(os.Args[0], flag.ExitOnError)
@@ -93,7 +92,7 @@ func TestMainWithConfigFileEmptyString(t *testing.T) {
 	}()
 
 	// Set command-line arguments to trigger the help flag
-	os.Args = []string{"stmps"}
+	os.Args = []string{"ostui"}
 
 	// Capture output of the main function
 	output := captureOutput(func() {
@@ -106,7 +105,7 @@ func TestMainWithConfigFileEmptyString(t *testing.T) {
 	}
 
 	// Either no error or a specific error message should pass the test
-	expectedErrorPrefix := "Config file error: Config File \"stmp\" Not Found"
+	expectedErrorPrefix := "Config file error: Config File \"config\" Not Found"
 	if output != "" && !assert.Contains(t, output, expectedErrorPrefix) {
 		t.Fatalf("Unexpected error output: %s", output)
 	}

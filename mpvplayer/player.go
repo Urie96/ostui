@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package mpvplayer
@@ -8,9 +8,9 @@ import (
 	"math/rand"
 	"strconv"
 
-	"github.com/spezifisch/stmps/logger"
-	"github.com/spezifisch/stmps/remote"
 	"github.com/supersonic-app/go-mpv"
+	"ser1.net/ostui/logger"
+	"ser1.net/ostui/remote"
 )
 
 type PlayerQueue []QueueItem
@@ -56,7 +56,7 @@ func NewPlayer(logger logger.LoggerInterface) (player *Player, err error) {
 	if err = m.SetOptionString("demuxer-max-bytes", "30MiB"); err != nil {
 		return
 	}
-	if err = m.SetOptionString("audio-client-name", "stmp"); err != nil {
+	if err = m.SetOptionString("audio-client-name", "ostui"); err != nil {
 		return
 	}
 

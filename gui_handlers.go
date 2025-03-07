@@ -1,4 +1,4 @@
-// Copyright 2023 The STMPS Authors
+// Copyright 2023 The ostui Authors
 // SPDX-License-Identifier: GPL-3.0-only
 
 package main
@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/gdamore/tcell/v2"
-	"github.com/spezifisch/stmps/mpvplayer"
-	"github.com/spezifisch/stmps/subsonic"
+	"ser1.net/ostui/mpvplayer"
+	"ser1.net/ostui/subsonic"
 )
 
 func (ui *Ui) handlePageInput(event *tcell.EventKey) *tcell.EventKey {
@@ -159,7 +159,7 @@ func (ui *Ui) Quit() {
 		for i, it := range ui.queuePage.queueData.playerQueue {
 			ids[i] = it.Id
 		}
-		// stmps always only ever plays the first song in the queue
+		// ostui always only ever plays the first song in the queue
 		pos := ui.player.GetTimePos()
 		if err := ui.connection.SavePlayQueue(ids, ids[0], int(pos)); err != nil {
 			log.Printf("error stashing play queue: %s", err)

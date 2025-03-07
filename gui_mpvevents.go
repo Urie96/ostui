@@ -3,7 +3,7 @@
 
 package main
 
-import "github.com/spezifisch/stmps/mpvplayer"
+import "ser1.net/ostui/mpvplayer"
 
 func (ui *Ui) SendEvent(event mpvplayer.UiEvent) {
 	ui.mpvEvents <- event
