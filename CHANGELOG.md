@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [unreleased]
+## [0.2.1] - 2025-03-08
 
 ### 🚀 Features
 
@@ -12,6 +12,11 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes
 
+- Mpris not implementing the right interface
+- #33 selected entry gets stuck
+- Second edge case of #33
+- Readme linting errors from last commit
+- Makefile rule was never updating the change log
 - User interactions in search page with no results resulting in NPE. (#79)
 - Some (optional?) attributes are provided with different types by gonic and navidrome, which breaks json unmarshalling. To support this, a custom unmarshaller will have to be written; in the meantime, to prevent panics, the attributes have been removed. We aren't using them (yet) anyway.
 - Issue #88, duplicate key binding for "scan" and "save queue as playlist"
@@ -33,9 +38,18 @@ All notable changes to this project will be documented in this file.
 - It should not be an error if a startScan call response returns "scanning: false".
 - The logger could get jammed up by too many messages and cause a race condition with the UI loop
 - Lyrics weren't being cleared when songs changed, and song #1 had lyrics but song #2 didn't. This only happened when the song change was automatic.
+- CI needs mpv to build
 
 ### ⚙️ Miscellaneous Tasks
 
+- Rename mpris player (Player -> stmps)
+- Add screenshotter which maybe works
+- Typo
+- Merge screenshot job into build job
+- Download binary of termshot
+- Fix leftover
+- Remove if-arm64
+- Fix build
 - Fix if cond
 - Typo
 
@@ -62,35 +76,6 @@ All notable changes to this project will be documented in this file.
 - Lyrics uses binary search instead of linear search to find current lyric.
 - A comment in the code inaccurately attributed a problematic gap in the original Subsonic API (corrected in OpenSubsonic) to Navidrome.
 - Hard fork, project renamed
-
-## [0.1.0] - 2024-10-15
-
-### 🐛 Bug Fixes
-
-- #33 selected entry gets stuck
-- Second edge case of #33
-- Readme linting errors from last commit
-- Makefile rule was never updating the change log
-
-### ⚙️ Miscellaneous Tasks
-
-- Add screenshotter which maybe works
-- Typo
-- Merge screenshot job into build job
-- Download binary of termshot
-- Fix leftover
-- Remove if-arm64
-- Fix build
-
-## [0.0.9] - 2024-09-12
-
-### 🐛 Bug Fixes
-
-- Mpris not implementing the right interface
-
-### ⚙️ Miscellaneous Tasks
-
-- Rename mpris player (Player -> stmps)
 
 ### Queue
 

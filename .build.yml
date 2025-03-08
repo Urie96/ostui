@@ -5,6 +5,11 @@ packages:
     - git
     - mpv
     - markdownlint-cli
+    - revive
+    - csvtk
+    - go-licenses
+    - scc
+    - dasel
 sources: 
     - https://git.sr.ht/~ser/ostui
 secrets:
@@ -16,17 +21,12 @@ environment:
     TARGETS: linux:amd64 linux:arm64 darwin:arm64 darwin:amd64
 tasks:
     - test: |
-        cd ${PROJ}
-        if [[ -n "$GIT_REF" ]]; then
-            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
-        else
-            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
-        fi
+        PATH=$PATH:$(go env GOPATH)/bin
+        go install ser1.net/abcgo@latest
+        hg clone ssh://hg@hg.sr.ht/~ser/cimetadata
 
-        go test .
-        go tool github.com/mgechev/revive -config .revive.toml
-        go tool golang.org/x/vuln/cmd/govulncheck
-        markdownlint --disable MD040 MD049 -- README.md
+        ./cimetadata/mkjson.sh ${PROJ} ${PROJ}
+        ./cimetadata/devup.sh ${PROJ} ${PROJ}
 
     - build: |
         cd ${PROJ}
@@ -42,10 +42,26 @@ tasks:
             GOOS=${PARTS[0]}
             GOARCH=${PARTS[1]}
             GOARM=${PARTS[2]}
-            ASSET=${BIN}_${GOARCH}${GOARM}_${VERSION}
+            ASSET=${BIN}_${GOOS}_${GOARCH}${GOARM}_${VERSION}
             go build -ldflags "-X main.Version=${VERSION} -X main.BuildDate=${BUILDDATE} -s -w" -v -o ${BIN} .
             mv ${BIN} ${ASSET}
         done
+
+    - report: |
+        pushd ${PROJ}
+        if [[ -n "$GIT_REF" ]]; then
+            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        else
+            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+        fi
+        [[ $VERSION == "" ]] && exit
+        popd
+
+        pushd cimetadata
+        hg add ${PROJ}
+        hg bookmark ${PROJ}-${VERSION}
+        hg ci -m "Update badges and metrics for ${PROJ} ${VERSION}"
+        hg push
 
     - upload: |
         cd ${PROJ}
@@ -62,7 +78,7 @@ tasks:
             GOOS=${PARTS[0]}
             GOARCH=${PARTS[1]}
             GOARM=${PARTS[2]}
-            ASSET=${PROJ}_${GOARCH}${GOARM}_${VERSION}
+            ASSET=${PROJ}_${GOOS}_${GOARCH}${GOARM}_${VERSION}
             LATEST=$(<<<$ASSET sed "s/${VERSION}/latest/")
             gzip ${ASSET}
             gpg -b --local-user ECE3F91E646A3FAB5D4DED0F5E0D7ABD6668FDD1 ${ASSET}.gz

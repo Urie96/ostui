@@ -3,7 +3,23 @@
 *ostui* is a terminal client for *sonic music servers, inspired by ncmpcpp and
 musickube.
 
-[![Build status](https://builds.sr.ht/~ser/ostui/.build.yml.svg)](https://builds.sr.ht/~ser/ostui/.build.yml?) ★ [Releases](https://downloads.ser1.net/software/ostui/) ★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui) ★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip) ★[Software metrics](https://hg.sr.ht/~ser/ostui/browse/METRICS.md?rev=tip) ★ [Issues](https://todo.sr.ht/~ser/ostui) ★ [Mailing List](https://lists.sr.ht/~ser/ostui) ★ [![Go Report Card](https://goreportcard.com/badge/ser1.net/ostui)](https://goreportcard.com/report/ser1.net/ostui)
+[![Build status](https://builds.sr.ht/~ser/ostui/.build.yml.svg)](https://builds.sr.ht/~ser/ostui/.build.yml?)
+★ [![Go Report Card](https://goreportcard.com/badge/ser1.net/ostui)](https://goreportcard.com/report/ser1.net/ostui)
+★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui)
+★ [![License](https://img.shields.io/aur/license/ostui)
+★ [Releases](https://downloads.ser1.net/software/ostui/)
+★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip)
+★ [Issues](https://todo.sr.ht/~ser/ostui)
+★ [Mailing List](https://lists.sr.ht/~ser/ostui)
+★ [Software metrics](https://hg.sr.ht/~ser/cimetadata/browse/ostui/METRICS.md?rev=tip)
+★ [![Code complexity](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fcomplexity.json%3Frev%3Dtip)]
+★ [![Code linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Flinting.json%3Frev%3Dtip)]
+★ [![ABC metrics](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fabc.json%3Frev%3Dtip)]
+★ [![Lines of code](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Floc.json%3Frev%3Dtip)]
+★ [![Markdown linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fmdlint.json%3Frev%3Dtip)]
+★ [![Code security](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fsecurity.json%3Frev%3Dtip)]
+★ [![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Funit-tests.json%3Frev%3Dtip)]
+
 
 ## Features
 
@@ -44,8 +60,7 @@ These screenshots use [Navidrome's demo server](https://demo.navidrome.org/)
 
 There are four ways to install ostui:
 
-- With your package manager. Packages should be in Arch AUR, Alpine Testing, and
-  Void.
+- With your package manager. Packages should be in Arch AUR, and Alpine Testing.
 - With a [binary release](https://downloads.ser1.net/software/ostui/). If a
   binary for your OS/architecture is not available, let me know via the [mailing
   list](https://lists.sr.ht/~ser/ostui), and I will add it to the CI if at all
