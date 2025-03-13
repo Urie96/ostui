@@ -6,20 +6,19 @@ musickube.
 [![Build status](https://builds.sr.ht/~ser/ostui/.build.yml.svg)](https://builds.sr.ht/~ser/ostui/.build.yml?)
 ★ [![Go Report Card](https://goreportcard.com/badge/ser1.net/ostui)](https://goreportcard.com/report/ser1.net/ostui)
 ★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui)
-★ [![License](https://img.shields.io/aur/license/ostui)
+★ [![License](https://img.shields.io/aur/license/ostui)](https://git.sr.ht/~ser/ostui/blob/main/LICENSE)
 ★ [Releases](https://downloads.ser1.net/software/ostui/)
 ★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip)
 ★ [Issues](https://todo.sr.ht/~ser/ostui)
 ★ [Mailing List](https://lists.sr.ht/~ser/ostui)
 ★ [Software metrics](https://downloads.ser1.net/software/ostui/METRICS.md)
-★ [![Code complexity](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fcomplexity.json)]
-★ [![Code linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Flinting.json)]
-★ [![ABC metrics](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fabc.json)]
-★ [![Lines of code](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Floc.json)]
-★ [![Markdown linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fmdlint.json)]
-★ [![Code security](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fsecurity.json)]
-★ [![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Funit-tests.json)]
-
+★ ![Code complexity](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fcomplexity.json)
+★ ![Code linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Flinting.json)
+★ ![ABC metrics](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fabc.json)
+★ ![Lines of code](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Floc.json)
+★ ![Markdown linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fmdlint.json)
+★ ![Code security](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fsecurity.json)
+★ ![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Funit-tests.json)
 
 ## Features
 
@@ -259,19 +258,6 @@ project goals. You'll need:
 - [revive](https://revive.run) for linting the Go code
 
 Please base your PRs against the `main` branch.
-
-Note that the CI has a `test` section, in which it runs:
-
-- `go test ./...`
-- `revive --config .revive.toml`
-- `markdownlint --disable MD049 MD040 -- README.md`
-
-If you run these yourself before contributing patches, it will vastly increase
-the odds I'll pull the patch faster.
-
-There's a shell script [devup.sh](./devup.sh) which will run all of the linting
-tests and update CHANGELOG.md and METRICS.md. You shouldn't need to run these, as
-updating the changelog and metrics files are release activities.
 
 ### Profiling
 

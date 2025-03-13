@@ -10,6 +10,7 @@ packages:
     - go-licenses
     - scc-bin
     - dasel-bin
+    - govulncheck-git
     - ripgrep
     - zsh
 sources: 
@@ -25,6 +26,7 @@ tasks:
     - test: |
         PATH=$PATH:$(go env GOPATH)/bin
         go install ser1.net/abcgo@latest
+        cd ${PROJ}
         curl -L https://hg.sr.ht/~ser/cimetadata/raw/mkjson.sh?rev=tip | zsh
         curl -L https://hg.sr.ht/~ser/cimetadata/raw/devup.sh?rev=tip | zsh -s ${PROJ}
 
