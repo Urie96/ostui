@@ -6,10 +6,11 @@ packages:
     - mpv
     - markdownlint-cli
     - revive
-    - csvtk
+    - csvtk-bin
     - go-licenses
-    - scc
-    - dasel
+    - scc-bin
+    - dasel-bin
+    - ripgrep
     - zsh
 sources: 
     - https://git.sr.ht/~ser/ostui
