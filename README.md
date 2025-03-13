@@ -11,14 +11,14 @@ musickube.
 ★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip)
 ★ [Issues](https://todo.sr.ht/~ser/ostui)
 ★ [Mailing List](https://lists.sr.ht/~ser/ostui)
-★ [Software metrics](https://hg.sr.ht/~ser/cimetadata/browse/ostui/METRICS.md?rev=tip)
-★ [![Code complexity](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fcomplexity.json%3Frev%3Dtip)]
-★ [![Code linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Flinting.json%3Frev%3Dtip)]
-★ [![ABC metrics](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fabc.json%3Frev%3Dtip)]
-★ [![Lines of code](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Floc.json%3Frev%3Dtip)]
-★ [![Markdown linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fmdlint.json%3Frev%3Dtip)]
-★ [![Code security](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Fsecurity.json%3Frev%3Dtip)]
-★ [![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fhg.sr.ht%2F~ser%2Fcimetadata%2Fraw%2Fostui%2Funit-tests.json%3Frev%3Dtip)]
+★ [Software metrics](https://downloads.ser1.net/software/ostui/METRICS.md)
+★ [![Code complexity](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fcomplexity.json)]
+★ [![Code linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Flinting.json)]
+★ [![ABC metrics](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fabc.json)]
+★ [![Lines of code](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Floc.json)]
+★ [![Markdown linting](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fmdlint.json)]
+★ [![Code security](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Fsecurity.json)]
+★ [![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fdownloads.ser1.net%2Fsoftware%2Fostui%2Fbadges%2Funit-tests.json)]
 
 
 ## Features

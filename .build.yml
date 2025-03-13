@@ -10,6 +10,7 @@ packages:
     - go-licenses
     - scc
     - dasel
+    - zsh
 sources: 
     - https://git.sr.ht/~ser/ostui
 secrets:
@@ -23,10 +24,8 @@ tasks:
     - test: |
         PATH=$PATH:$(go env GOPATH)/bin
         go install ser1.net/abcgo@latest
-        hg clone ssh://hg@hg.sr.ht/~ser/cimetadata
-
-        ./cimetadata/mkjson.sh ${PROJ} ${PROJ}
-        ./cimetadata/devup.sh ${PROJ} ${PROJ}
+        curl -L https://hg.sr.ht/~ser/cimetadata/raw/mkjson.sh?rev=tip | zsh
+        curl -L https://hg.sr.ht/~ser/cimetadata/raw/devup.sh?rev=tip | zsh -s ${PROJ}
 
     - build: |
         cd ${PROJ}
@@ -55,13 +54,8 @@ tasks:
             export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         fi
         [[ $VERSION == "" ]] && exit
-        popd
 
-        pushd cimetadata
-        hg add ${PROJ}
-        hg bookmark ${PROJ}-${VERSION}
-        hg ci -m "Update badges and metrics for ${PROJ} ${VERSION}"
-        hg push
+        PROJURL="https://downloads.ser1.net/files/${PROJ}/"
 
     - upload: |
         cd ${PROJ}
@@ -73,6 +67,16 @@ tasks:
         [[ $VERSION == "" ]] && exit
         PROJURL="https://downloads.ser1.net/files/${PROJ}/"
         [[ `curl --netrc-file ~/.downloads -X PROPFIND $PROJURL` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${PROJURL}
+
+        # Metrics & build badges
+        curl --netrc-file ~/.downloads -T badges/METRICS.md ${PROJURL}METRICS.md
+        BADGES="${PROJURL}badges"
+        [[ `curl --netrc-file ~/.downloads -X PROPFIND $BADGES` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${BADGES}
+        for T in badges/*.json ; do
+            curl --netrc-file ~/.downloads -T $T ${PROJURL}${T}
+        done
+
+        # Binary assets
         for T in ${TARGETS}; do
             PARTS=($(echo $T | tr ':' '\n'))
             GOOS=${PARTS[0]}
