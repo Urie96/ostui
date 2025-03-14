@@ -1,8 +1,6 @@
 image: archlinux
 packages:
     - go>=1.24.0
-    - gnupg
-    - git
     - mpv
     - markdownlint-cli
     - revive
@@ -23,14 +21,7 @@ environment:
     BIN: ostui
     TARGETS: linux:amd64 linux:arm64 darwin:arm64 darwin:amd64
 tasks:
-    - test: |
-        PATH=$PATH:$(go env GOPATH)/bin
-        go install ser1.net/abcgo@latest
-        cd ${PROJ}
-        curl -L https://hg.sr.ht/~ser/cimetadata/raw/mkjson.sh?rev=tip | zsh
-        curl -L https://hg.sr.ht/~ser/cimetadata/raw/devup.sh?rev=tip | zsh -s ${PROJ}
-
-    - build: |
+    - addenv: |
         cd ${PROJ}
         if [[ -n "$GIT_REF" ]]; then
             export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
@@ -38,53 +29,48 @@ tasks:
             export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
         fi
         [[ $VERSION == "" ]] && VERSION=dev
-        BUILDDATE=`date +%Y-%m-%dT%H%M%S`
+        printf 'export VERSION=%s\n' "$VERSION" >> ~/.buildenv
+        printf 'export BUILDDATE=%s\n' $(date +%Y-%m-%dT%H%M%S) >> ~/.buildenv
+        
+    - test: |
+        PATH=$PATH:$(go env GOPATH)/bin
+        go install ser1.net/abcgo@latest
+        cd ${PROJ}
+        curl -L https://hg.sr.ht/~ser/cimetadata/raw/mkbadges.sh?rev=tip | zsh
+        curl -L https://hg.sr.ht/~ser/cimetadata/raw/devup.sh?rev=tip | zsh -s ${PROJ}
+
+    - report: |
+        pushd ${PROJ}
+
+        PROJURL="https://downloads.ser1.net/files/${PROJ}/"
+        [[ `curl --netrc-file ~/.downloads -X PROPFIND $PROJURL` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${PROJURL}
+        BADGEURL="${PROJURL}badges/"
+        [[ `curl --netrc-file ~/.downloads -X PROPFIND $BADGE` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${BADGEURL}
+
+        # Metrics & build badges
+        curl --netrc-file ~/.downloads -T badges/METRICS.md ${BADGEURL}METRICS.md
+        for T in badges/*.svg ; do
+            curl --netrc-file ~/.downloads -T $T ${PROJURL}${T}
+        done
+
+    - build: |
+        cd ${PROJ}
         for T in ${TARGETS}; do
-            PARTS=($(echo $T | tr ':' '\n'))
-            GOOS=${PARTS[0]}
-            GOARCH=${PARTS[1]}
-            GOARM=${PARTS[2]}
+            echo $T | tr ':' ' ' | read GOOS GOARCH GOARM
             ASSET=${BIN}_${GOOS}_${GOARCH}${GOARM}_${VERSION}
             go build -ldflags "-X main.Version=${VERSION} -X main.BuildDate=${BUILDDATE} -s -w" -v -o ${BIN} .
             mv ${BIN} ${ASSET}
         done
 
-    - report: |
-        pushd ${PROJ}
-        if [[ -n "$GIT_REF" ]]; then
-            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
-        else
-            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
-        fi
-        [[ $VERSION == "" ]] && exit
-
-        PROJURL="https://downloads.ser1.net/files/${PROJ}/"
-
-    - upload: |
+    - release: |
         cd ${PROJ}
-        if [[ -n "$GIT_REF" ]]; then
-            export VERSION=$(git ls-remote | grep $GIT_REF | cut -f2 | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
-        else
-            export VERSION=$(hg log -r tip --template '{bookmarks}' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
-        fi
-        [[ $VERSION == "" ]] && exit
+        [[ $VERSION == "dev" ]] && exit
         PROJURL="https://downloads.ser1.net/files/${PROJ}/"
         [[ `curl --netrc-file ~/.downloads -X PROPFIND $PROJURL` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${PROJURL}
 
-        # Metrics & build badges
-        curl --netrc-file ~/.downloads -T badges/METRICS.md ${PROJURL}METRICS.md
-        BADGES="${PROJURL}badges"
-        [[ `curl --netrc-file ~/.downloads -X PROPFIND $BADGES` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${BADGES}
-        for T in badges/*.json ; do
-            curl --netrc-file ~/.downloads -T $T ${PROJURL}${T}
-        done
-
         # Binary assets
         for T in ${TARGETS}; do
-            PARTS=($(echo $T | tr ':' '\n'))
-            GOOS=${PARTS[0]}
-            GOARCH=${PARTS[1]}
-            GOARM=${PARTS[2]}
+            echo $T | tr ':' ' ' | read GOOS GOARCH GOARM
             ASSET=${PROJ}_${GOOS}_${GOARCH}${GOARM}_${VERSION}
             LATEST=$(<<<$ASSET sed "s/${VERSION}/latest/")
             gzip ${ASSET}
