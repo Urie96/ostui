@@ -1,17 +1,18 @@
 # ostui (OpenSubsonic TUI)
 
+<img src="https://git.sr.ht/~ser/ostui/blob/main/docs/ostui_logo.png" width="400px;" height="400px;"/>
+
 *ostui* is a terminal client for *sonic music servers, inspired by ncmpcpp and
 musickube.
 
-[![Build status](https://builds.sr.ht/~ser/ostui/.build.yml.svg)](https://builds.sr.ht/~ser/ostui/.build.yml?)
-★ [Releases](https://downloads.ser1.net/software/ostui/)
+[Releases](https://downloads.ser1.net/software/ostui/)
 ★ ![Latest release](https://downloads.ser1.net/software/ostui/badges/latest_release.svg)
-★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui)    
+★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui)  
 [![License](https://img.shields.io/aur/license/ostui)](https://git.sr.ht/~ser/ostui/blob/main/LICENSE)
 ★ [Changelog](https://hg.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip)
 ★ [Software metrics](https://downloads.ser1.net/software/ostui/METRICS.md)
 ★ [Issues](https://todo.sr.ht/~ser/ostui)
-★ [Mailing List](https://lists.sr.ht/~ser/ostui)    
+★ [Mailing List](https://lists.sr.ht/~ser/ostui)  
 [![Go Report Card](https://goreportcard.com/badge/ser1.net/ostui)](https://goreportcard.com/report/ser1.net/ostui)
 ★ ![Code complexity](https://downloads.ser1.net/software/ostui/badges/complexity.svg)
 ★ ![ABC metrics](https://downloads.ser1.net/software/ostui/badges/abc_score.svg)
