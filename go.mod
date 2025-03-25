@@ -7,13 +7,12 @@ toolchain go1.24.0
 require (
 	github.com/gdamore/tcell/v2 v2.7.4
 	github.com/godbus/dbus/v5 v5.1.0
-	github.com/rivo/tview v0.0.0-20240818110301-fd649dbf1223
+	github.com/rivo/tview v0.0.0-20250325173046-7b72abf45814
 	github.com/spf13/viper v1.19.0
 )
 
 require (
 	git.sr.ht/~nelsam/hel v0.7.0
-	github.com/spezifisch/tview-command v0.0.0-20241013143719-94366d6323e2
 	github.com/stretchr/testify v1.10.0
 	github.com/supersonic-app/go-mpv v0.1.0
 	github.com/vitorsalgado/mocha/v3 v3.0.2

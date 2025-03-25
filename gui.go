@@ -162,7 +162,7 @@ func InitGui(artists []subsonic.Artist,
 	// top bar: status text
 	topBarFlex := tview.NewFlex().SetDirection(tview.FlexColumn).
 		AddItem(ui.startStopStatus, 0, 1, false).
-		AddItem(ui.playerStatus, 24, 0, false)
+		AddItem(ui.playerStatus, 30, 0, false)
 
 	// browser page
 	ui.browserPage = ui.createBrowserPage(artists)

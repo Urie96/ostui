@@ -22,7 +22,7 @@ func Init(file string) *Logger {
 	if file != "" {
 		var err error
 		if l.fout, err = os.Create(file); err != nil {
-			fmt.Printf("error opening requested log file %s\n", file)
+			l.Printf("error opening requested log file %s\n", file)
 		}
 	}
 	return &l

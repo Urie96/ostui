@@ -70,6 +70,7 @@ func init() {
 	ostuiLogo, err = png.Decode(bytes.NewReader(_ostuiLogo))
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%v", err)
+		osExit(1)
 	}
 }
 

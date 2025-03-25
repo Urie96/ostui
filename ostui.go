@@ -15,7 +15,6 @@ import (
 	"sync"
 	"time"
 
-	tviewcommand "github.com/spezifisch/tview-command"
 	"ser1.net/ostui/logger"
 	"ser1.net/ostui/mpvplayer"
 	"ser1.net/ostui/remote"
@@ -100,24 +99,6 @@ func parseConfig() {
 	}
 }
 
-// initCommandHandler sets up tview-command as main input handler
-func initCommandHandler(logger *logger.Logger) {
-	tviewcommand.SetLogHandler(func(msg string) {
-		logger.Print(msg)
-	})
-
-	configPath := "HACK.commands.toml"
-
-	// Load the configuration file
-	config, err := tviewcommand.LoadConfig(configPath)
-	if err != nil || config == nil {
-		logger.PrintError("Failed to load command-shortcut config", err)
-	}
-
-	//env := keybinding.SetupEnvironment()
-	//keybinding.RegisterCommands(env)
-}
-
 // return codes:
 // 0 - OK
 // 1 - generic errors
@@ -181,7 +162,6 @@ func main() {
 
 	logger := logger.Init(*logFile)
 	defer logger.Close()
-	initCommandHandler(logger)
 
 	// init mpv engine
 	player, err := mpvplayer.NewPlayer(logger)
