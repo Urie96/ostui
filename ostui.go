@@ -4,7 +4,6 @@
 package main
 
 import (
-	"flag"
 	"fmt"
 	"log"
 	"net/url"
@@ -20,15 +19,14 @@ import (
 	"ser1.net/ostui/remote"
 	"ser1.net/ostui/subsonic"
 
-	// TODO consider replacing viper with claptrap
-	"github.com/spf13/viper"
+	"ser1.net/clapconf"
+	"ser1.net/claptrap/v4"
 )
 
 // TODO (D) Update screenshots in the README
 // TODO (A) Add mocking library
 // TODO (C) Get unit tests up to some non-embarassing percentage
 // TODO (C) Support "Download" for songs, albums, artists, and playlists
-// TODO (D) Change the flags library to claptrap
 // TODO (A) Allow fetching credentials from a secret service
 
 var osExit = os.Exit  // A variable to allow mocking os.Exit in tests
@@ -47,56 +45,19 @@ var Name = "ostui"
 // Version is the program version; usually set from BuildInfo
 var Version = DEVELOPMENT
 
-func readConfig(configFile *string) error {
-	requiredProperties := []string{"auth.username", "auth.password", "server.host"}
-
-	if configFile != nil && *configFile != "" {
-		// use custom config file
-		viper.SetConfigFile(*configFile)
-	} else {
-		// lookup default dirs
-		viper.SetConfigName("config")
-		viper.SetConfigType("toml")
-		viper.AddConfigPath("$HOME/.config/ostui")
-		viper.AddConfigPath(".")
-	}
-
-	// read it
-	err := viper.ReadInConfig()
-	if err != nil {
-		return fmt.Errorf("config file error: %s", err)
-	}
-
-	// validate
-	for _, prop := range requiredProperties {
-		if !viper.IsSet(prop) {
-			return fmt.Errorf("config property %s is required", prop)
-		}
-	}
-
-	return nil
-}
-
 // parseConfig takes the first non-flag arguments from flags and parses it
-// into the viper config.
-func parseConfig() {
-	if u, e := url.Parse(flag.Arg(0)); e == nil {
+func parseConfig(server *claptrap.CommandConfig, auth *claptrap.CommandConfig, uri string) error {
+	if u, e := url.Parse(uri); e == nil {
 		// If credentials were provided
 		if len(u.User.Username()) > 0 {
-			viper.Set("auth.username", u.User.Username())
-			// If the password wasn't provided, the program will fail as normal
-			if p, s := u.User.Password(); s {
-				viper.Set("auth.password", p)
-			}
+			auth.Args["username"].Set(u.User.Username())
 		}
-		// Blank out the credentials so we can use the URL formatting
 		u.User = nil
-		viper.Set("server.host", u.String())
+		server.Args["host"].Set(u.String())
 	} else {
-		fmt.Printf("Invalid server format; must be a valid URL!")
-		fmt.Printf("Usage: %s <args> [http[s]://[user:pass@]server:port]\n", os.Args[0])
-		osExit(1)
+		return fmt.Errorf("Invalid server format; must be a valid URL in the format [http[s]://[user:pass@]server:port]")
 	}
+	return nil
 }
 
 // return codes:
@@ -105,22 +66,31 @@ func parseConfig() {
 // 2 - main config errors
 // 2 - keybinding config errors
 func main() {
-	// parse flags and config
-	// TODO (D) help should better explain the arguments, especially the currently undocumented server URL argument
-	help := flag.Bool("help", false, "Print usage")
-	enableMpris := flag.Bool("mpris", false, "Enable MPRIS2")
-	list := flag.Bool("list", false, "list server data")
-	pl := flag.Bool("playlists", false, "include playlist info (only used with --list; playlists can take a long time to load)")
-	cpuprofile := flag.String("cpuprofile", "", "write cpu profile to `file`")
-	memprofile := flag.String("memprofile", "", "write memory profile to `file`")
-	logFile := flag.String("logfile", "", "Also write log messages to this file")
-	configFile := flag.String("config", "", "use config `file`")
-	version := flag.Bool("version", false, "print the ostui version and exit")
+	root := claptrap.Command("ostui", "A terminal client for OpenSubsonic music servers")
+	auth := root.AddCommand("auth", "Manually pass in authorization parameters (overrides the config file)")
+	auth.Add("--username", "", "OpenSubsonic server user name")
+	auth.Add("--password", "", "OpenSubsonic server user password")
+	server := root.AddCommand("server", "Manually pass in server parameters (overrides the config file)")
+	server.Add("--host", "", "OpenSubsonic server host")
+	client := root.AddCommand("client", "Manually pass in client parameters (overrides the config file)")
+	client.Add("--random-songs", "", "Set the number of random songs to select, when asked for")
+	uic := root.AddCommand("ui", "Manually pass in ui parameters (overrides the config file)")
+	uic.Add("--hide-song-info", "Disable the song info panel in the queue display")
+	uic.Add("--spinner", "┤┘┴└├┌┬┐", "Set the spinner characters (see the readme)")
+	root.Add("--help", "-h", "Print usage")
+	root.Add("--mpris", "Enable MPRIS2")
+	root.Add("--list", "list server data")
+	root.Add("--playlists", "include playlist info (only used with --list; playlists can take a long time to load)")
+	cpuprofile := root.Add("--cpuprofile", "", "write cpu profile to `file`")
+	memprofile := root.Add("--memprofile", "", "write memory profile to `file`")
+	root.Add("--logfile", "", "Also write log messages to this file")
+	root.Add("--config", "", "use config `file`")
+	root.Add("--version", "print the ostui version and exit")
+	root.Add("hosturi", "The server URI in the format [[user:pass@]server:port] (overrides everything else)")
 
-	flag.Parse()
-	if *help {
-		fmt.Printf("USAGE: %s <args> [[user:pass@]server:port]\n", os.Args[0])
-		flag.Usage()
+	root.Parse(nil)
+	if root.Bool("help") {
+		claptrap.Usage()
 		osExit(0)
 	}
 	if Version == DEVELOPMENT {
@@ -128,14 +98,41 @@ func main() {
 			Version = bi.Main.Version
 		}
 	}
-	if *version {
+	if root.Bool("version") {
 		fmt.Printf("ostui %s", Version)
 		osExit(0)
 	}
+	if err := clapconf.LoadConfig(root.String("config")); err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to read configuration from file: %v\n", err)
+		osExit(2)
+	}
+	if root.Args["hosturi"].IsSet() {
+		// Override everything else with a URI passed on the command line
+		if err := parseConfig(server, auth, root.String("hosturi")); err != nil {
+			log.Fatal("could not create CPU profile: ", err)
+			osExit(1)
+		}
+	}
+	// Claptrap supports required arguments, but clapconf currently does not
+	// provide a mechanism for accounting for the assertions when they're not
+	// provided on the command line. So, for now we have to check for the
+	// parameters manually.
+	if auth.String("username") == "" {
+		fmt.Printf("username is required, either through the command line or the config file.")
+		osExit(1)
+	}
+	if auth.String("password") == "" {
+		fmt.Printf("password is required, either through the command line or the config file.")
+		osExit(1)
+	}
+	if server.String("host") == "" {
+		fmt.Printf("host is required, either through the command line or the config file.")
+		osExit(1)
+	}
 
 	// cpu/memprofile code straight from https://pkg.go.dev/runtime/pprof
-	if *cpuprofile != "" {
-		f, err := os.Create(*cpuprofile)
+	if cpuprofile.IsSet() && cpuprofile.Value.(string) != "" {
+		f, err := os.Create(cpuprofile.Value.(string))
 		if err != nil {
 			log.Fatal("could not create CPU profile: ", err)
 		}
@@ -146,21 +143,7 @@ func main() {
 		defer pprof.StopCPUProfile()
 	}
 
-	// config gathering
-	if len(flag.Args()) > 0 {
-		parseConfig()
-	}
-
-	if err := readConfig(configFile); err != nil {
-		if configFile == nil {
-			fmt.Fprintf(os.Stderr, "Failed to read configuration: configuration file is nil\n")
-		} else {
-			fmt.Fprintf(os.Stderr, "Failed to read configuration from file '%s': %v\n", *configFile, err)
-		}
-		osExit(2)
-	}
-
-	logger := logger.Init(*logFile)
+	logger := logger.Init(root.String("logfile"))
 	defer logger.Close()
 
 	// init mpv engine
@@ -172,7 +155,7 @@ func main() {
 
 	var mprisPlayer *remote.MprisPlayer
 	// init mpris2 player control (linux only but fails gracefully on other systems)
-	if *enableMpris {
+	if root.Bool("mpris") {
 		mprisPlayer, err = remote.RegisterMprisPlayer(player, logger)
 		if err != nil {
 			fmt.Printf("Unable to register MPRIS with DBUS: %s\n", err)
@@ -200,12 +183,12 @@ func main() {
 
 	connection := subsonic.Init(logger)
 	connection.SetClientInfo(Name, APIVersion)
-	connection.Username = viper.GetString("auth.username")
-	connection.Password = viper.GetString("auth.password")
-	connection.Host = viper.GetString("server.host")
-	connection.PlaintextAuth = viper.GetBool("auth.plaintext")
-	connection.Scrobble = viper.GetBool("server.scrobble")
-	connection.RandomSongNumber = viper.GetUint("client.random-songs")
+	connection.Username = auth.String("username")
+	connection.Password = auth.String("password")
+	connection.Host = server.String("host")
+	connection.PlaintextAuth = auth.Bool("plaintext")
+	connection.Scrobble = server.Bool("scrobble")
+	connection.RandomSongNumber = uint(client.Int("random-songs"))
 
 	artistInd, err := connection.GetArtists()
 	if err != nil {
@@ -224,12 +207,12 @@ func main() {
 		}
 	}
 
-	if *list {
+	if root.Bool("list") {
 		var playlists subsonic.Playlists
 		var err error
 		wg := sync.WaitGroup{}
 		wg.Add(1)
-		if *pl {
+		if root.Bool("playlists") {
 			go func() {
 				playlists, err = connection.GetPlaylists()
 				wg.Done()
@@ -263,8 +246,8 @@ func main() {
 			fmt.Printf("%-27s: %d\n", "Starred artists", len(st.Artists))
 			fmt.Printf("%-27s: %d\n", "Starred songs", len(st.Songs))
 		}
-		if *pl {
-			var spinnerText []rune = []rune(viper.GetString("ui.spinner"))
+		if root.Bool("playlists") {
+			var spinnerText []rune = []rune(uic.String("spinner"))
 			if len(spinnerText) == 0 {
 				spinnerText = []rune("┤┘┴└├┌┬┐")
 			}
@@ -322,8 +305,8 @@ func main() {
 		panic(err)
 	}
 
-	if *memprofile != "" {
-		f, err := os.Create(*memprofile)
+	if memprofile.IsSet() && memprofile.Value.(string) != "" {
+		f, err := os.Create(memprofile.Value.(string))
 		if err != nil {
 			log.Fatal("could not create memory profile: ", err)
 		}
