@@ -149,11 +149,11 @@ func (connection *Connection) GetArtist(id string) (Artist, error) {
 	query.Set("id", id)
 	requestUrl := connection.Host + "/rest/getArtist" + "?" + query.Encode()
 	resp, err := connection.getResponse("GetArtist", requestUrl)
-	if err != nil {
-		return resp.Artist, err
-	}
 	if resp == nil {
 		return Artist{}, fmt.Errorf("GetArtist(%s) nil response from server: %s", id, err)
+	}
+	if err != nil {
+		return resp.Artist, err
 	}
 	artist := resp.Artist
 

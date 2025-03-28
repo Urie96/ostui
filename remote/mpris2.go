@@ -21,7 +21,7 @@ type MprisPlayer struct {
 	metadata map[string]interface{}
 }
 
-func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface) (mpp *MprisPlayer, err error) {
+func RegisterMprisPlayer(player ControlledPlayer, lgr logger.LoggerInterface) (mpp *MprisPlayer, err error) {
 	conn, err := dbus.ConnectSessionBus()
 	if err != nil {
 		return
@@ -30,7 +30,7 @@ func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface
 	mpp = &MprisPlayer{
 		dbus:   conn,
 		player: player,
-		logger: logger_,
+		logger: lgr,
 		metadata: map[string]interface{}{
 			"mpris:trackid":     "",
 			"mpris:length":      int64(0),
@@ -75,7 +75,7 @@ func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface
 		},
 	)
 	if err != nil {
-		logger_.PrintError("prop.Export error", err)
+		lgr.PrintError("prop.Export error", err)
 		return
 	}
 
@@ -128,13 +128,13 @@ func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface
 
 	err = conn.Export(mpp, "/org/mpris/MediaPlayer2", "org.mpris.MediaPlayer2.Player")
 	if err != nil {
-		logger_.PrintError("conn.Export Player error", err)
+		lgr.PrintError("conn.Export Player error", err)
 		return
 	}
 
 	err = conn.Export(introspect.NewIntrospectable(n), "/org/mpris/MediaPlayer2", "org.freedesktop.DBus.Introspectable")
 	if err != nil {
-		logger_.PrintError("conn.Export Introspectable error", err)
+		lgr.PrintError("conn.Export Introspectable error", err)
 		return
 	}
 
@@ -142,12 +142,12 @@ func RegisterMprisPlayer(player ControlledPlayer, logger_ logger.LoggerInterface
 	name := "org.mpris.MediaPlayer2.ostui"
 	reply, err := conn.RequestName(name, dbus.NameFlagDoNotQueue)
 	if err != nil {
-		logger_.PrintError("conn.RequestName error", err)
+		lgr.PrintError("conn.RequestName error", err)
 		return
 	}
 	if reply != dbus.RequestNameReplyPrimaryOwner {
 		err = errors.New("name already owned")
-		logger_.PrintError("conn.RequestName reply error", err)
+		lgr.PrintError("conn.RequestName reply error", err)
 		return
 	}
 	return

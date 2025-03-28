@@ -191,7 +191,6 @@ func InitGui(artists []subsonic.Artist,
 		AddPage(PageHelpBox, ui.helpModal, true, false).
 		AddPage(PageLog, ui.logPage.Root, true, false)
 
-	// FIXME boxes are being drawn over the status
 	rootFlex := tview.NewFlex().
 		SetDirection(tview.FlexRow).
 		AddItem(topBarFlex, 1, 0, false).

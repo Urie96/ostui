@@ -32,7 +32,7 @@ func formatPlayerStatus(scanning bool, volume int64, position int64, duration in
 
 	st := "( )"
 	if scanning {
-		st = "([green::]S[-])"
+		st = "([green::]S[-:-:-])"
 	}
 
 	return fmt.Sprintf("%s[%d%%][::b][%02d:%02d/%02d:%02d]", st, volume, positionMin, positionSec, durationMin, durationSec)

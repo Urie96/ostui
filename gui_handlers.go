@@ -4,7 +4,6 @@
 package main
 
 import (
-	"log"
 	"time"
 
 	"github.com/gdamore/tcell/v2"
@@ -164,7 +163,7 @@ func (ui *UI) Quit() {
 		// ostui always only ever plays the first song in the queue
 		pos := ui.player.GetTimePos()
 		if err := ui.connection.SavePlayQueue(ids, ids[0], int(pos)); err != nil {
-			log.Printf("error stashing play queue: %s", err)
+			ui.logger.Printf("error stashing play queue: %s", err)
 		}
 	} else {
 		// The only way to purge a saved play queue is to force an error by providing

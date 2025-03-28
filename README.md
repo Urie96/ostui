@@ -57,6 +57,24 @@ These screenshots use [Navidrome's demo server](https://demo.navidrome.org/)
 
 ![Browser View](./docs/screenshots/browser.png)
 
+## NOTE
+
+The current version of libmpv, which is a CGO binding provided by the `go-mpv`
+dependency, writes errors to stderr. This corrupts the `tview` display; it
+happens when pressing "play". It may or may not affect you -- if it does, a work
+around is to redirect STDERR on the command line, by executing `ostui` like
+this:
+
+```bash
+$ ostui -mpris 2>/dev/null
+```
+
+A [PR has been filed](https://github.com/rivo/tview/issues/1080) for this issue;
+it's not something we can work around in the ostui code. The `go-mpv` dependency
+is necessary because all of the pure Go mpv libraries both require running a
+separate `mpv` process and also do not support all of the features needed for,
+e.g., tracking play time.
+
 ## Installation
 
 There are four ways to install ostui:

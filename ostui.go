@@ -113,6 +113,7 @@ func main() {
 			osExit(1)
 		}
 	}
+
 	// Claptrap supports required arguments, but clapconf currently does not
 	// provide a mechanism for accounting for the assertions when they're not
 	// provided on the command line. So, for now we have to check for the
@@ -302,6 +303,7 @@ func main() {
 
 	// run main loop
 	if err := ui.Run(); err != nil {
+		// FIXME print a useful message and exit, don't panic
 		panic(err)
 	}
 
