@@ -53,11 +53,11 @@ and cover art.
 
 Each page has a help dialog, showing both global and page-specific key bindings.
 
-![Browser View](./docs/screenshots/browser.png) ![Browser View](./docs/screenshots/browser.png)
+![Browser View](./docs/screenshots/browser.png) ![Browser View](./docs/screenshots/help.png)
 
 This fork has an advanced search, which can search by name or by genre.
 
-![Search by name](./docs/search.png) ![Search by genre](./docs/search-by-genre.png)
+![Search by name](./docs/screenshots/search.png) ![Search by genre](./docs/screenshots/search-by-genre.png)
 
 ## IMPORTANT NOTICE
 

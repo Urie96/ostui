@@ -1,9 +1,45 @@
 # ostui change log
 
+
+## [v1.0.0] 2025-03-31
+
+### Changed
+
+- screen shots: more, to show the fork changes, and smaller, so it's not just a page of big images
+- point to the correct METRICS.md file everywhere
+- the queue screenshot to show new features
+- the queue screenshot to show new features
+- screen shots: more, to show the fork changes, and smaller, so it's not just a page of big images
+- point to the correct METRICS.md file everywhere
+- add a comment about the TUI corruption issue resulting from libmpv
+- replace viper with claptrap, reducing executable size by 1.46MB
+- never, ever print to stdout/err unless we're immediately exiting. It really screws up tview.
+- not finding the logo is a hard error now
+- version bump of tview
+- change the DB refresh status so that only the S is colored green.
+- fix a md lint complaint.
+- remove build sheild, because sr.ht doesn't understand git branches
+- instead of creating json config files and referencing shields.io to generate the SVGs in the README, just create the SVGs and upload _those_
+- upload badges even if it's not a release: badges refer to tip, not the release.
+- add a revision SVG
+
+### Fixed
+
+- CI again, because bash's `read` command is stupid and different from every other shell
+- re-added missing plaintext and scrobble arguments, missed in the conversion to claptrap
+- unit tests pass again
+- an edge case where the artist can't be found could trigger a nil panic because of the incorrect order of error handling
+
+### Removed
+
+- tview-command; which wasn't doing anything, yet.
+
+
 ## [v0.2.2] 2025-03-13
 
 ### Changed
 
+- git-cliff doesn't understand using branch names as tags, so went back to changelog
 - CI depend on -bin packages as much as possible
 - CI assets uploaded to asset server
 - badge links
@@ -21,7 +57,8 @@
 - devup.sh is now being done in CI
 
 
-## [v0.2.1] 2025-03-07
+## [v0.2.1
+v0.2.1] 2025-03-07
 
 ### Added
 
@@ -329,22 +366,20 @@
 20. REQ Add filter/search to playlist coluumn 
 21. BUG There's a bug in back-tabbing from cancel; _something_ is disabling the overwriteEnabled field. Tabbing forward works fine, but tabbing backward fails to work properly when the playlist name matches an existing playlist 
 22. REQ Update screenshots in the README 
-23. REQ Change the flags library to claptrap 
-24. REQ createPlaylist could have autocomplete, but it interferes with the list navigation. 
-25. REQ browsing genres should autoload the genres, rather than waiting for Enter 
-26. REQ Enter on an artist should... what? Add & play? Switch to the Entity list? 
-27. REQ help should better explain the arguments, especially the currently undocumented server URL argument 
+23. REQ createPlaylist could have autocomplete, but it interferes with the list navigation. 
+24. REQ browsing genres should autoload the genres, rather than waiting for Enter 
+25. REQ Enter on an artist should... what? Add & play? Switch to the Entity list? 
+26. REQ make p.queue access thread-safe mutex queue access 
+27. REQ make p.queue access thread-safe mutex queue access 
 28. REQ make p.queue access thread-safe mutex queue access 
-29. REQ make p.queue access thread-safe mutex queue access 
-30. REQ make p.queue access thread-safe mutex queue access 
-31. REQ Subsonic can provide artist images. Find a place to display them in the browser 
-32. REQ is mpvEvent.Data thread-safe? maybe we need a copy 
-33. REQ is mpvEvent.Data thread safe? maybe we need a copy 
-34. REQ Artists under Various Artists don't show up as their own artists?? Gonic or Navidrome. 
-35. REQ consider replacing viper with claptrap 
+29. REQ Subsonic can provide artist images. Find a place to display them in the browser 
+30. REQ is mpvEvent.Data thread-safe? maybe we need a copy 
+31. REQ is mpvEvent.Data thread safe? maybe we need a copy 
+32. BUG print a useful message and exit, don't panic 
+33. REQ Artists under Various Artists don't show up as their own artists?? Gonic or Navidrome. 
+34. REQ replace this by a Cache in the client 
+35. REQ replace this by a Cache in the client 
 36. REQ replace this by a Cache in the client 
-37. REQ replace this by a Cache in the client 
-38. REQ replace this by a Cache in the client 
-39. REQ add version information and compare to server API version undecided
-40. REQ mpvEvent.Data thread safe? maybe we need a copy 
-41. REQ is mpvEvent.Data thread safe? maybe we need a copy 
+37. REQ add version information and compare to server API version undecided
+38. REQ mpvEvent.Data thread safe? maybe we need a copy 
+39. REQ is mpvEvent.Data thread safe? maybe we need a copy 
