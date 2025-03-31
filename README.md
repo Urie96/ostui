@@ -46,18 +46,20 @@ musickube.
 
 ## Screenshots
 
-These screenshots use [Navidrome's demo server](https://demo.navidrome.org/)
-([config file](./stmp-navidromedemo.toml)).
-
-### Queue
+The queue shows many of the features added by this fork: song info, synced lyrics,
+and cover art.
 
 ![Queue View](./docs/screenshots/queue.png)
 
-### Browser
+Each page has a help dialog, showing both global and page-specific key bindings.
 
-![Browser View](./docs/screenshots/browser.png)
+![Browser View](./docs/screenshots/browser.png) ![Browser View](./docs/screenshots/browser.png)
 
-## NOTE
+This fork has an advanced search, which can search by name or by genre.
+
+![Search by name](./docs/search.png) ![Search by genre](./docs/search-by-genre.png)
+
+## IMPORTANT NOTICE
 
 The current version of libmpv, which is a CGO binding provided by the `go-mpv`
 dependency, writes errors to stderr. This corrupts the `tview` display; it
@@ -66,7 +68,7 @@ around is to redirect STDERR on the command line, by executing `ostui` like
 this:
 
 ```bash
-$ ostui -mpris 2>/dev/null
+ostui -mpris 2>/dev/null
 ```
 
 A [PR has been filed](https://github.com/rivo/tview/issues/1080) for this issue;
@@ -111,14 +113,20 @@ first time.
 
 ## Development
 
-The [METRICS.md](./METRICS.md) file contains detailed information about:
+The [METRICS.md](https://downloads.ser1.net/software/ostui/METRICS.md) file
+contains detailed information about:
 
 - lines-of-code & complexity
 - ABC metrics
 - build library dependencies
 - licenses for every dependency
 
-The [CHANGELOG.md](./CHANGELOG.md) contains a list of all tagged releases and signficant changes, as well as a list of contributors.
+This file is updated by the CI process (see [.build.yml](./.build.yml), and in
+particular the [script that generates the
+file](https://hg.sr.ht/~ser/cimetadata/raw/devup.sh?rev=tip))
+
+The [CHANGELOG.md](./CHANGELOG.md) contains a list of all tagged releases and
+signficant changes, as well as a list of contributors.
 
 ## Compiling
 
