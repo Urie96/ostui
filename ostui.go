@@ -70,8 +70,10 @@ func main() {
 	auth := root.AddCommand("auth", "Manually pass in authorization parameters (overrides the config file)")
 	auth.Add("--username", "", "OpenSubsonic server user name")
 	auth.Add("--password", "", "OpenSubsonic server user password")
+	auth.Add("--plaintext", "", "Allow plain text password authentication")
 	server := root.AddCommand("server", "Manually pass in server parameters (overrides the config file)")
 	server.Add("--host", "", "OpenSubsonic server host")
+	server.Add("--scrobble", "Scrobble listening information")
 	client := root.AddCommand("client", "Manually pass in client parameters (overrides the config file)")
 	client.Add("--random-songs", "", "Set the number of random songs to select, when asked for")
 	uic := root.AddCommand("ui", "Manually pass in ui parameters (overrides the config file)")
@@ -99,7 +101,7 @@ func main() {
 		}
 	}
 	if root.Bool("version") {
-		fmt.Printf("ostui %s", Version)
+		fmt.Printf("ostui %s\n", Version)
 		osExit(0)
 	}
 	if err := clapconf.LoadConfig(root.String("config")); err != nil {
@@ -119,15 +121,15 @@ func main() {
 	// provided on the command line. So, for now we have to check for the
 	// parameters manually.
 	if auth.String("username") == "" {
-		fmt.Printf("username is required, either through the command line or the config file.")
+		fmt.Printf("username is required, either through the command line or the config file.\n")
 		osExit(1)
 	}
 	if auth.String("password") == "" {
-		fmt.Printf("password is required, either through the command line or the config file.")
+		fmt.Printf("password is required, either through the command line or the config file.\n")
 		osExit(1)
 	}
 	if server.String("host") == "" {
-		fmt.Printf("host is required, either through the command line or the config file.")
+		fmt.Printf("host is required, either through the command line or the config file.\n")
 		osExit(1)
 	}
 
