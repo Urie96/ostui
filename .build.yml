@@ -56,7 +56,7 @@ tasks:
     - build: |
         cd ${PROJ}
         for T in ${TARGETS}; do
-            echo $T | tr ':' ' ' | read GOOS GOARCH GOARM
+            read GOOS GOARCH GOARM <<<$(echo $T | tr ':' ' ')
             ASSET=${BIN}_${GOOS}_${GOARCH}${GOARM}_${VERSION}
             go build -ldflags "-X main.Version=${VERSION} -X main.BuildDate=${BUILDDATE} -s -w" -v -o ${BIN} .
             mv ${BIN} ${ASSET}
@@ -71,7 +71,7 @@ tasks:
         # Binary assets
         export GOOS GOARCH GOARM
         for T in ${TARGETS}; do
-            echo $T | tr ':' ' ' | read GOOS GOARCH GOARM
+            read GOOS GOARCH GOARM <<<$(echo $T | tr ':' ' ')
             ASSET=${PROJ}_${GOOS}_${GOARCH}${GOARM}_${VERSION}
             LATEST=$(<<<$ASSET sed "s/${VERSION}/latest/")
             gzip ${ASSET}
