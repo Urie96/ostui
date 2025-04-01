@@ -72,7 +72,7 @@ func main() {
 	auth.Add("--password", "", "OpenSubsonic server user password")
 	auth.Add("--plaintext", "", "Allow plain text password authentication")
 	server := root.AddCommand("server", "Manually pass in server parameters (overrides the config file)")
-	server.Add("--host", "", "OpenSubsonic server host")
+	server.Add("--host", "127.0.0.1", "OpenSubsonic server host")
 	server.Add("--scrobble", "Scrobble listening information")
 	client := root.AddCommand("client", "Manually pass in client parameters (overrides the config file)")
 	client.Add("--random-songs", "", "Set the number of random songs to select, when asked for")
@@ -105,7 +105,7 @@ func main() {
 		osExit(0)
 	}
 	if err := clapconf.LoadConfig(root.String("config")); err != nil {
-		fmt.Fprintf(os.Stderr, "Failed to read configuration from file: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Failed to read configuration from file: %v (%T)\n", err, err)
 		osExit(2)
 	}
 	if root.Args["hosturi"].IsSet() {

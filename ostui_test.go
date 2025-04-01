@@ -30,7 +30,6 @@ func TestMainWithoutTUI(t *testing.T) {
 	osExit = func(code int) {
 		exitCalled = true
 
-		expected := 0x23420001
 		if code != expected {
 			// Capture and print the stack trace
 			stackBuf := make([]byte, 1024)
@@ -62,6 +61,9 @@ func TestMainWithoutTUI(t *testing.T) {
 	}
 }
 
+// This is a "successful" exit code
+var expected = 0x23420001
+
 func TestMainWithConfigFileEmptyString(t *testing.T) {
 	// Reset flags before each test
 	flag.CommandLine = flag.NewFlagSet(os.Args[0], flag.ExitOnError)
@@ -71,14 +73,14 @@ func TestMainWithConfigFileEmptyString(t *testing.T) {
 	osExit = func(code int) {
 		exitCalled = true
 
-		if code != 0x23420001 && code != 1 {
+		if code != expected {
 			// Capture and print the stack trace
 			stackBuf := make([]byte, 1024)
 			stackSize := runtime.Stack(stackBuf, false)
 			stackTrace := string(stackBuf[:stackSize])
 
 			// Print the stack trace with new lines only
-			t.Fatalf("Unexpected exit with code: %d\nStack trace:\n%s\n", code, stackTrace)
+			t.Fatalf("Expected exit code %d, got %d\nStack trace:\n%s\n", expected, code, stackTrace)
 		}
 		// Since we don't abort execution here, we will run main() until the end or a panic.
 	}
@@ -93,7 +95,7 @@ func TestMainWithConfigFileEmptyString(t *testing.T) {
 	}()
 
 	// Set command-line arguments to trigger the help flag
-	os.Args = []string{"ostui"}
+	os.Args = []string{"ostui", "auth", "--username=x", "--password=y"}
 
 	// Capture output of the main function
 	output := captureOutput(func() {
