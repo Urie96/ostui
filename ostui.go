@@ -4,7 +4,9 @@
 package main
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"log"
 	"net/url"
 	"os"
@@ -104,7 +106,7 @@ func main() {
 		fmt.Printf("ostui %s\n", Version)
 		osExit(0)
 	}
-	if err := clapconf.LoadConfig(root.String("config")); err != nil {
+	if err := clapconf.LoadConfig(root.String("config")); err != nil && errors.Is(err, &fs.PathError{}) {
 		fmt.Fprintf(os.Stderr, "Failed to read configuration from file: %v (%T)\n", err, err)
 		osExit(2)
 	}
