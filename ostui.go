@@ -30,6 +30,7 @@ import (
 // TODO (C) Get unit tests up to some non-embarassing percentage
 // TODO (C) Support "Download" for songs, albums, artists, and playlists
 // TODO (A) Allow fetching credentials from a secret service
+// FIXME (B) Adding an album from the browser view where the artist has only one song adds the whole album. Adding the one song manually adds the wrong song. Eilish, No Time to Die
 
 var osExit = os.Exit  // A variable to allow mocking os.Exit in tests
 var headlessMode bool // This can be set to true during tests

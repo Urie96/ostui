@@ -1,13 +1,24 @@
 # ostui change log
 
+## [v1.0.3] 2025-04-08
+
+### Fixed
+
+- clapconf dependency version bump. A bug in clapconf was causing configurations to be processed in the wrong order. This was breaking the tests in virgin environments.
+
+
+## [v1.0.1] 2025-04-06
+
+### Fixed
+
+- unit tests
+
 
 ## [v1.0.0] 2025-03-31
 
 ### Changed
 
-- screen shots: more, to show the fork changes, and smaller, so it's not just a page of big images
-- point to the correct METRICS.md file everywhere
-- the queue screenshot to show new features
+- 
 - the queue screenshot to show new features
 - screen shots: more, to show the fork changes, and smaller, so it's not just a page of big images
 - point to the correct METRICS.md file everywhere
@@ -26,6 +37,7 @@
 ### Fixed
 
 - CI again, because bash's `read` command is stupid and different from every other shell
+- CI
 - re-added missing plaintext and scrobble arguments, missed in the conversion to claptrap
 - unit tests pass again
 - an edge case where the artist can't be found could trigger a nil panic because of the incorrect order of error handling
@@ -349,37 +361,38 @@ v0.2.1] 2025-03-07
 3. REQ Add mocking library 
 4. REQ Allow fetching credentials from a secret service 
 5. REQ Add a toggle to switch the browser to a directory browser 
-6. BUG verify saving works -- it doesn't look like it's working properly. Gonic: "subsonic error code 50: you aren't allowed update that user's playlist" 
-7. REQ Support log levels github.com/d2g/logfilter 
-8. REQ Put all "heavy" structures behind a Queue 
-9. REQ Don't let connection calls hang up the UI 
-10. REQ Test against Navidrome, which is returning different playlists than gonic 
-11. REQ Artists that only exist under Various Artists don't show up as their own artists in getArtists calls to either gonic or Navidrome. E.g. if an artist has a single song tagged with artist=X and albumartist=A, living in directory A/somealbum/song.opus, that artist will not appear in getArtists 
-12. REQ MprisPlayer.Previous() -- not implemented 
-13. REQ MprisPlayer.Seek() -- not implemented 
-14. REQ MprisPlayer.SetPosition() -- not implemented 
-15. BUG When browsing a Various Artists album that appears under an artist, and the songs are filtered by artist, the indexing is based on the whole album and not the filter. 'y' may favorite the wrong item. 
-16. REQ Get unit tests up to some non-embarassing percentage 
-17. REQ Support "Download" for songs, albums, artists, and playlists 
-18. REQ add filter/search to entity list (albums/songs) 
-19. REQ add filter/search to all of the results columns 
-20. REQ Add filter/search to playlist coluumn 
-21. BUG There's a bug in back-tabbing from cancel; _something_ is disabling the overwriteEnabled field. Tabbing forward works fine, but tabbing backward fails to work properly when the playlist name matches an existing playlist 
-22. REQ Update screenshots in the README 
-23. REQ createPlaylist could have autocomplete, but it interferes with the list navigation. 
-24. REQ browsing genres should autoload the genres, rather than waiting for Enter 
-25. REQ Enter on an artist should... what? Add & play? Switch to the Entity list? 
-26. REQ make p.queue access thread-safe mutex queue access 
+6. BUG Adding an album from the browser view where the artist has only one song adds the whole album. Adding the one song manually adds the wrong song. Eilish, No Time to Die 
+7. BUG verify saving works -- it doesn't look like it's working properly. Gonic: "subsonic error code 50: you aren't allowed update that user's playlist" 
+8. REQ Support log levels github.com/d2g/logfilter 
+9. REQ Put all "heavy" structures behind a Queue 
+10. REQ Don't let connection calls hang up the UI 
+11. REQ Test against Navidrome, which is returning different playlists than gonic 
+12. REQ Artists that only exist under Various Artists don't show up as their own artists in getArtists calls to either gonic or Navidrome. E.g. if an artist has a single song tagged with artist=X and albumartist=A, living in directory A/somealbum/song.opus, that artist will not appear in getArtists 
+13. REQ MprisPlayer.Previous() -- not implemented 
+14. REQ MprisPlayer.Seek() -- not implemented 
+15. REQ MprisPlayer.SetPosition() -- not implemented 
+16. BUG When browsing a Various Artists album that appears under an artist, and the songs are filtered by artist, the indexing is based on the whole album and not the filter. 'y' may favorite the wrong item. 
+17. REQ Get unit tests up to some non-embarassing percentage 
+18. REQ Support "Download" for songs, albums, artists, and playlists 
+19. REQ add filter/search to entity list (albums/songs) 
+20. REQ add filter/search to all of the results columns 
+21. REQ Add filter/search to playlist coluumn 
+22. BUG There's a bug in back-tabbing from cancel; _something_ is disabling the overwriteEnabled field. Tabbing forward works fine, but tabbing backward fails to work properly when the playlist name matches an existing playlist 
+23. REQ Update screenshots in the README 
+24. REQ createPlaylist could have autocomplete, but it interferes with the list navigation. 
+25. REQ browsing genres should autoload the genres, rather than waiting for Enter 
+26. REQ Enter on an artist should... what? Add & play? Switch to the Entity list? 
 27. REQ make p.queue access thread-safe mutex queue access 
 28. REQ make p.queue access thread-safe mutex queue access 
-29. REQ Subsonic can provide artist images. Find a place to display them in the browser 
-30. REQ is mpvEvent.Data thread-safe? maybe we need a copy 
-31. REQ is mpvEvent.Data thread safe? maybe we need a copy 
-32. BUG print a useful message and exit, don't panic 
-33. REQ Artists under Various Artists don't show up as their own artists?? Gonic or Navidrome. 
-34. REQ replace this by a Cache in the client 
+29. REQ make p.queue access thread-safe mutex queue access 
+30. REQ Subsonic can provide artist images. Find a place to display them in the browser 
+31. REQ is mpvEvent.Data thread-safe? maybe we need a copy 
+32. REQ is mpvEvent.Data thread safe? maybe we need a copy 
+33. BUG print a useful message and exit, don't panic 
+34. REQ Artists under Various Artists don't show up as their own artists?? Gonic or Navidrome. 
 35. REQ replace this by a Cache in the client 
 36. REQ replace this by a Cache in the client 
-37. REQ add version information and compare to server API version undecided
-38. REQ mpvEvent.Data thread safe? maybe we need a copy 
-39. REQ is mpvEvent.Data thread safe? maybe we need a copy 
+37. REQ replace this by a Cache in the client 
+38. REQ add version information and compare to server API version undecided
+39. REQ mpvEvent.Data thread safe? maybe we need a copy 
+40. REQ is mpvEvent.Data thread safe? maybe we need a copy 

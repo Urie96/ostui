@@ -30,14 +30,14 @@ func TestMainWithoutTUI(t *testing.T) {
 	osExit = func(code int) {
 		exitCalled = true
 
-		if code != expected {
+		if code != successExit {
 			// Capture and print the stack trace
 			stackBuf := make([]byte, 1024)
 			stackSize := runtime.Stack(stackBuf, false)
 			stackTrace := string(stackBuf[:stackSize])
 
 			// Print the stack trace with new lines only
-			t.Fatalf("Expected exit code %d, got %d\nStack trace:\n%s\n", expected, code, stackTrace)
+			t.Fatalf("Expected exit code %d, got %d\nStack trace:\n%s\n", successExit, code, stackTrace)
 		}
 		// Since we don't abort execution here, we will run main() until the end or a panic.
 	}
@@ -62,7 +62,7 @@ func TestMainWithoutTUI(t *testing.T) {
 }
 
 // This is a "successful" exit code
-var expected = 0x23420001
+var successExit = 0x23420001
 
 func TestMainWithConfigFileEmptyString(t *testing.T) {
 	// Reset flags before each test
@@ -73,14 +73,14 @@ func TestMainWithConfigFileEmptyString(t *testing.T) {
 	osExit = func(code int) {
 		exitCalled = true
 
-		if code != expected {
+		if code != successExit {
 			// Capture and print the stack trace
 			stackBuf := make([]byte, 1024)
 			stackSize := runtime.Stack(stackBuf, false)
 			stackTrace := string(stackBuf[:stackSize])
 
 			// Print the stack trace with new lines only
-			t.Fatalf("Expected exit code %d, got %d\nStack trace:\n%s\n", expected, code, stackTrace)
+			t.Fatalf("Expected exit code %d, got %d\nStack trace:\n%s\n", successExit, code, stackTrace)
 		}
 		// Since we don't abort execution here, we will run main() until the end or a panic.
 	}

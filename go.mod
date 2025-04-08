@@ -15,7 +15,7 @@ require (
 	github.com/stretchr/testify v1.10.0
 	github.com/supersonic-app/go-mpv v0.1.0
 	github.com/vitorsalgado/mocha/v3 v3.0.2
-	ser1.net/clapconf v0.0.4
+	ser1.net/clapconf v0.0.6
 	ser1.net/claptrap/v4 v4.2.5
 )
 
