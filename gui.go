@@ -105,7 +105,7 @@ func InitGui(artists []subsonic.Artist,
 	ui.pages = tview.NewPages()
 
 	// status text at the top
-	statusLeft := fmt.Sprintf("[::b]%s[::-] v%s", Name, Version)
+	statusLeft := fmt.Sprintf("[::b]%s[::-] %s", Name, Version)
 	ui.startStopStatus = tview.NewTextView().SetText(statusLeft).
 		SetTextAlign(tview.AlignLeft).
 		SetDynamicColors(true).
