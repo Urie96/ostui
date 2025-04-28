@@ -259,6 +259,10 @@ func (ui *UI) createQueuePage() *QueuePage {
 				return
 			}
 			row, _ := queuePage.queueList.GetSelection()
+			// Bounds check
+			if row >= len(queuePage.queueData.playerQueue) {
+				return
+			}
 			currentSong := queuePage.queueData.playerQueue[row]
 			// If the fetched lyrics isn't for the current song,
 			// just skip it.
