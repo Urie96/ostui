@@ -48,8 +48,7 @@ tasks:
         [[ `curl --netrc-file ~/.downloads -X PROPFIND $BADGEURL` == "Not Found" ]] && curl --netrc-file ~/.downloads -X MKCOL ${BADGEURL}
 
         # Metrics & build badges
-        curl --netrc-file ~/.downloads -T badges/METRICS.md ${BADGEURL}METRICS.md
-        for T in badges/*.svg ; do
+        for T in badges/*.svg badges/METRICS.md; do
             curl --netrc-file ~/.downloads -T $T ${PROJURL}${T}
         done
 
