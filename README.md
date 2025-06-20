@@ -9,7 +9,7 @@ musickube.
 ★ ![Latest release](https://downloads.ser1.net/software/ostui/badges/latest_release.svg)
 ★ [![AUR version](https://img.shields.io/aur/version/ostui)](https://aur.archlinux.org/packages/ostui)  
 [![License](https://img.shields.io/aur/license/ostui)](https://git.sr.ht/~ser/ostui/tree/main/item/LICENSE)
-★ [Changelog](https://git.sr.ht/~ser/ostui/browse/CHANGELOG.md?rev=tip)
+★ [Changelog](https://git.sr.ht/~ser/ostui/tree/main/item/CHANGELOG.md?view-rendered)
 ★ [Software metrics](https://downloads.ser1.net/software/ostui/badges/METRICS.md)
 ★ [Issues](https://todo.sr.ht/~ser/ostui)
 ★ [Mailing List](https://lists.sr.ht/~ser/ostui)  
@@ -100,7 +100,7 @@ first time.
 
 ## Development
 
-The [METRICS.md](https://downloads.ser1.net/software/ostui/METRICS.md) file
+The [METRICS.md](https://downloads.ser1.net/software/ostui/badges/METRICS.md) file
 contains detailed information about:
 
 - lines-of-code & complexity
@@ -127,7 +127,7 @@ ostui can be installed without checking out the repository by running:
 
 ## Configuration
 
-ostui looks for a configuration file named `config.toml` in either
+ostui looks for a configuration file named `config` in either
 `$HOME/.config/ostui` or the directory containing the executable.
 
 ### Example Configuration
@@ -493,5 +493,5 @@ license allows you to freely use, modify, and distribute the software, provided
 that any distributed versions of the software, or derivative works, are also
 licensed under the GPL-3.0-only.
 
-For more details, refer to the [LICENSE](./LICENSE) file in the repository. For
-_all_ licenses for dependencies, see [METRICS](./METRICS.md).
+For more details, refer to the [LICENSE](https://git.sr.ht/~ser/ostui/tree/main/item/LICENSE) file in the repository. For
+_all_ licenses for dependencies, see [METRICS](https://downloads.ser1.net/software/ostui/badges/METRICS.md).

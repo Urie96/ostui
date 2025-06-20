@@ -119,7 +119,7 @@ func (ui *UI) createPlaylistPage() *PlaylistPage {
 		return event
 	})
 
-	// TODO (C) Add filter/search to playlist coluumn
+	// TODO (A) Add filter/search to playlist coluumn
 	playlistPage.selectedPlaylist.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
 		if event.Key() == tcell.KeyLeft {
 			ui.app.SetFocus(playlistPage.playlistList)
