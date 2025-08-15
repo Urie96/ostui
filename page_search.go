@@ -249,6 +249,27 @@ func (ui *UI) createSearchPage() *SearchPage {
 				searchPage.logger.Printf("error: searchPage.songList event selected index %d > %d songs, which shouldn't be possible", idx, len(searchPage.songs))
 			}
 			return event
+		case 'A':
+			idx := searchPage.songList.GetCurrentItem()
+			if idx >= 0 && searchPage.songList.GetItemCount() > 0 {
+				if idx < len(searchPage.songs) {
+					song := searchPage.songs[idx]
+					for _, playlist := range ui.playlistPage.playlists {
+						if playlist.Name == "我最喜欢" {
+							if err := ui.connection.AddSongToPlaylist(string(playlist.Id), song.Id); err != nil {
+								searchPage.logger.PrintError("AddSongToPlaylist", err)
+							} else {
+								searchPage.logger.Printf("added song %s to %s", song.Title, playlist.Name)
+								return nil
+							}
+						}
+					}
+					searchPage.logger.Printf("error: not found favorite playlist")
+					return nil
+				}
+				searchPage.logger.Printf("error: searchPage.songList event selected index %d > %d songs, which shouldn't be possible", idx, len(searchPage.songs))
+			}
+			return event
 		case '/':
 			searchPage.ui.app.SetFocus(searchPage.searchField)
 			return nil
