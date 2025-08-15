@@ -228,13 +228,9 @@ func (ui *UI) createSearchPage() *SearchPage {
 			ui.app.SetFocus(searchPage.artistList)
 			return nil
 		case tcell.KeyEnter:
-			if len(searchPage.artists) != 0 {
-				idx := searchPage.songList.GetCurrentItem()
-				ui.addSongToQueue(searchPage.songs[idx])
-				ui.queuePage.UpdateQueue()
-				return nil
-			}
-			return event
+			idx := searchPage.songList.GetCurrentItem()
+			ui.playSong(searchPage.songs[idx])
+			return nil
 		}
 
 		switch event.Rune() {

@@ -67,7 +67,7 @@ func (ui *UI) handlePageInput(event *tcell.EventKey) *tcell.EventKey {
 	case 'X':
 		// debug stuff
 		ui.logger.Print("test")
-		//ui.player.Test()
+		// ui.player.Test()
 		ui.showMessageBox("foo bar")
 
 	case '-':
@@ -242,4 +242,13 @@ func (ui *UI) makeSongHandler(entity subsonic.Entity) func() {
 		}
 		ui.queuePage.UpdateQueue()
 	}
+}
+
+func (ui *UI) playSong(entity subsonic.Entity) {
+	uri := ui.connection.GetPlayUrl(entity)
+	if err := ui.player.PlayUri(uri, entity.CoverArtId, entity); err != nil {
+		ui.logger.PrintError("SongHandler Play", err)
+		return
+	}
+	ui.queuePage.UpdateQueue()
 }

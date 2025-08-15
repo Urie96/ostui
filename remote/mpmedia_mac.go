@@ -195,7 +195,7 @@ func (mp *MPMediaHandler) OnCommandSeek(positionSeconds float64) {
 	if mp == nil || mp.player == nil {
 		return
 	}
-	if err := mp.player.SeekAbsolute(positionSeconds); err != nil {
+	if err := mp.player.SeekAbsolute(int(positionSeconds)); err != nil {
 		mp.logger.PrintError("SeekAbsolute", err)
 	}
 }
