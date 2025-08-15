@@ -5,16 +5,14 @@ go 1.23.0
 toolchain go1.24.0
 
 require (
-	github.com/gdamore/tcell/v2 v2.7.4
+	github.com/gdamore/tcell/v2 v2.8.1
 	github.com/godbus/dbus/v5 v5.1.0
 	github.com/rivo/tview v0.0.0-20250325173046-7b72abf45814
 )
 
 require (
-	git.sr.ht/~nelsam/hel v0.7.0
 	github.com/stretchr/testify v1.10.0
 	github.com/supersonic-app/go-mpv v0.1.0
-	github.com/vitorsalgado/mocha/v3 v3.0.2
 	ser1.net/clapconf v0.0.6
 	ser1.net/claptrap/v4 v4.2.5
 )
@@ -39,13 +37,11 @@ require (
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/spf13/afero v1.12.0 // indirect
-	github.com/stretchr/objx v0.5.2 // indirect
-	golang.org/x/exp v0.0.0-20240909161429-701f63a606c0 // indirect
 	golang.org/x/mod v0.24.0 // indirect
 	golang.org/x/sync v0.12.0 // indirect
 	golang.org/x/sys v0.31.0 // indirect
 	golang.org/x/telemetry v0.0.0-20240522233618-39ace7a40ae7 // indirect
-	golang.org/x/term v0.24.0 // indirect
+	golang.org/x/term v0.28.0 // indirect
 	golang.org/x/text v0.23.0 // indirect
 	golang.org/x/tools v0.31.0 // indirect
 	golang.org/x/vuln v1.1.4 // indirect
