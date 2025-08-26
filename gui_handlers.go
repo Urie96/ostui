@@ -255,9 +255,6 @@ func (ui *UI) playSong(entity subsonic.Entity) {
 
 func (ui *UI) addSongToMyFavorite(song subsonic.Entity, playlist *subsonic.Playlist) {
 	if err := ui.connection.AddSongToPlaylist(string(playlist.Id), song.Id); err != nil {
-		b.logger.PrintError("AddSongToPlaylist", err)
-	}
-	if err := ui.connection.AddSongToMyFavorite(song.Id); err != nil {
-		ui.logger.PrintError("AddSongToMyFavorite", err)
+		ui.logger.PrintError("AddSongToPlaylist", err)
 	}
 }
